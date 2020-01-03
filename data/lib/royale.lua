@@ -51,6 +51,5 @@ end
 
 function BRGame.tickEvent(self)
     for i = 1, #self.players do
-        mprint(self.players[i], "Game tick: " .. self.tick)
     end
 end
