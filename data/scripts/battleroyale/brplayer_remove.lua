@@ -23,6 +23,8 @@ function death.onPrepareDeath(creature, killer)
     if brGame == nil then
         return true
     else
+        -- Gotta manually create a corpse and drop everything they had
+        createCorpse(creature)
         brGame:removePlayer(creature)
         return false
     end

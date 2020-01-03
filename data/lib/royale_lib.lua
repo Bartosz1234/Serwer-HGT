@@ -45,5 +45,18 @@ local removeConditions = {
 function removeAllConditions(player)
     for i = 1, #removeConditions do
         player:removeCondition(removeConditions[i], CONDITIONID_COMBAT, 0, true)
+        player:setSkullTime(0)
     end
+end
+
+function removeEquipment(player)
+    for i = CONST_SLOT_HEAD, CONST_SLOT_AMMO do
+        local item = player:getSlotItem(i)
+        if item ~= nil then
+            item:remove()
+        end
+    end
+end
+
+function createCorpse(player)
 end

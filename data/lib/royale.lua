@@ -36,7 +36,9 @@ function BRGame:startGame(gameInstance)
 end
 
 function BRGame:stopGame()
-    self.running = 0
+    for k, v in pairs(self.players) do
+        self:removePlayer(v)
+    end
 end
 
 function BRGame:addPlayer(player)
@@ -85,6 +87,7 @@ function BRGame:removePlayer(player)
     if #self.players == 1 then
         for k, v in pairs(self.players) do
             mprint(v, "You win the Battle Royale!")
+            self:resetPlayer(v)
             BRGames[self.gameId] = nil
             break
         end
@@ -99,4 +102,5 @@ function BRGame:resetPlayer(player)
     player:teleportTo(player:getTown():getTemplePosition())
     player:getPosition():sendMagicEffect(50)
     removeAllConditions(player)
+    removeEquipment(player)
 end
