@@ -51,7 +51,6 @@ function setupPlayers(brGame)
         if i > #spawnpoints then
             break
         end
-        print("Adding player " .. players[i]:getName())
         setupPlayer(players[i], i)
         brGame:addPlayer(players[i])
     end
@@ -66,9 +65,9 @@ function setupPlayers(brGame)
 end
 
 function action.onSay(player, words, param)
-    local brGame = BRGame:create()
-    print("players " .. brGame:getPlayersString())
+    local brGame = BRGame:create(param)
     setupPlayers(brGame)
+    brGame:startGame(brGame)
     mprint(player, brGame:getPlayersString())
 end
 
