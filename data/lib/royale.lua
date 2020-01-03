@@ -6,10 +6,10 @@ function getBRGame(id)
     return BRGames[tonumber(id)]
 end
 
-function getBRGameWithPlayer(player)
+function getBRGameWithPlayerName(playerName)
     for k, v in pairs(BRGames) do
         for _, gamePlayer in pairs(v:getPlayers()) do
-            if gamePlayer == player then
+            if gamePlayer:getName() == playerName then
                 return v
             end
         end
@@ -19,7 +19,7 @@ end
 
 function BRGame:create(gameId)
     local instance = {
-        gameId = tonumber(id),
+        gameId = tonumber(gameId),
         players = {},
         tick = 0,
         running = 0
@@ -77,7 +77,26 @@ function BRGame:removePlayer(player)
     for k, v in pairs(self.players) do
         if v == player then
             table.remove(self.players, k)
-            return
+            self:resetPlayer(player)
+            break
         end
     end
+
+    if #self.players == 1 then
+        for k, v in pairs(self.players) do
+            mprint(v, "You win the Battle Royale!")
+            BRGames[self.gameId] = nil
+            break
+        end
+    elseif #self.players == 0 then
+        print("Ending game "  .. self.gameId .. " as there are no players left.")
+        BRGames[self.gameId] = nil
+    end
+end
+
+function BRGame:resetPlayer(player)
+    setExp(player, 100)
+    player:teleportTo(player:getTown():getTemplePosition())
+    player:getPosition():sendMagicEffect(50)
+    removeAllConditions(player)
 end

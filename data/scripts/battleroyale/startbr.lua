@@ -72,6 +72,11 @@ function action.onSay(player, words, param)
         mprint(player, "You must enter an ID to start a Battle Royale Game!")
         return
     end
+    if BRGames[tonumber(param)] ~= nil then
+        mprint(player, "You cannot start a game with a Duplicate ID!")
+        return
+    end
+
     mprint(player, "Starting Battle Royale game with ID " .. param)
     local brGame = BRGame:create(param)
     setupPlayers(brGame)

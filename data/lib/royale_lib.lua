@@ -22,3 +22,28 @@ function setExp(player, value)
         player:removeExperience(diff * -1)
     end
 end
+
+local removeConditions = {
+    CONDITION_POISON,
+    CONDITION_FIRE,
+    CONDITION_ENERGY,
+    CONDITION_BLEEDING,
+    CONDITION_PARALYZE,
+    CONDITION_DRUNK,
+    CONDITION_EXHAUST_WEAPON,
+    CONDITION_EXHAUST,
+    CONDITION_EXHAUSTED,
+    CONDITION_DROWN,
+    CONDITION_FREEZING,
+    CONDITION_DAZZLED,
+    CONDITION_CURSED,
+    CONDITION_EXHAUST_COMBAT,
+    CONDITION_EXHAUST_HEAL,
+    CONDITION_SPELLCOOLDOWN,
+    CONDITION_SPELLGROUPCOOLDOWN,
+}
+function removeAllConditions(player)
+    for i = 1, #removeConditions do
+        player:removeCondition(removeConditions[i], CONDITIONID_COMBAT, 0, true)
+    end
+end
