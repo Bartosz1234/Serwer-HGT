@@ -7,8 +7,10 @@ function action.onLogout(player)
         print("Found a game with the player " .. player:getName())
         brGame:removePlayer(player)
     else
+        player:teleportTo(player:getTown():getTemplePosition()) -- Still teleport them to the temple
         print("Could not find a game with player " .. player:getName())
     end
+
     return true
 end
 

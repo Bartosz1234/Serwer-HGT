@@ -87,7 +87,7 @@ function BRGame:removePlayer(player)
     if #self.players == 1 then
         for k, v in pairs(self.players) do
             mprint(v, "You win the Battle Royale!")
-            self:resetPlayer(v)
+            self:playerWin(v)
             BRGames[self.gameId] = nil
             break
         end
@@ -95,6 +95,26 @@ function BRGame:removePlayer(player)
         print("Ending game "  .. self.gameId .. " as there are no players left.")
         BRGames[self.gameId] = nil
     end
+end
+
+function BRGame:playerWin(player)
+    local townPos = player:getTown():getTemplePosition()
+    local newPos = Position(townPos.x - 4, townPos.y + 4, townPos.z)
+    player:teleportTo(newPos)
+    for i = 0, 10 do
+        addEvent(winnerMagicEffectRunner, i * 500, player:getPosition())
+    end
+    removeAllConditions(player)
+    removeEquipment(player)
+end
+
+function winnerMagicEffectRunner(position)
+    for i = 0, 8 do
+        addEvent(winnerMagicEffect, i * 200, Position(position.x + i, position.y, position.z), 50)
+    end
+end
+function winnerMagicEffect(position, effect)
+    position:sendMagicEffect(effect)
 end
 
 function BRGame:resetPlayer(player)
