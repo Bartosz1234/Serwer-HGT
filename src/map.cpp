@@ -971,7 +971,7 @@ uint32_t Map::clean() const
 
 				for (auto& row : floor->tiles) {
 					for (auto tile : row) {
-						if (!tile || tile->hasFlag(TILESTATE_PROTECTIONZONE)) {
+						if (!tile) {
 							continue;
 						}
 
