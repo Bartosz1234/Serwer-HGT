@@ -1,1 +1,2 @@
 theforgottenserver-x64.exe
+exit

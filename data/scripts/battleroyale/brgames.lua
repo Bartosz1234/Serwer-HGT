@@ -4,7 +4,9 @@ function action.onSay(player, words, param)
     mprint(player, "**Battle Royale Games**")
 
     for k, v in pairs(BRGames) do
-        mprint(player, "    : " .. k)
+        if v ~= nil then
+            mprint(player, "    : " .. k)
+        end
     end
 end
 

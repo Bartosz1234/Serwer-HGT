@@ -6,6 +6,7 @@ function getBRGame(id)
     return BRGames[tonumber(id)]
 end
 
+
 function BRGame:create(gameId)
     local instance = {
         gameId = tonumber(id),

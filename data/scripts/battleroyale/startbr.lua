@@ -34,7 +34,6 @@ function setupSkills(player)
 end
 
 function removeEquipment(player)
-    mprint(player, "Removing items..")
     for i = CONST_SLOT_HEAD, CONST_SLOT_AMMO do
         local item = player:getSlotItem(i)
         if item ~= nil then
@@ -65,6 +64,7 @@ function setupPlayers(brGame)
 end
 
 function action.onSay(player, words, param)
+    mprint(player, "Starting Battle Royale game with ID 15")
     local brGame = BRGame:create(param)
     setupPlayers(brGame)
     brGame:startGame(brGame)
