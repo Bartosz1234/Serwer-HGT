@@ -9,3 +9,6 @@ dofile('data/lib/royale.lua')
 
 -- Custom global functions for TibiaRoyale
 dofile('data/lib/royale_lib.lua')
+
+-- Constants for TibiaRoyale
+dofile('data/lib/royale_constants.lua')

@@ -9,7 +9,7 @@ end
 
 -- Forces monster say on a player
 function mprint(player, words)
-    player:say(words, TALKTYPE_MONSTER_SAY)
+    player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, words)
 end
 
 -- Sets a players EXP to a given value

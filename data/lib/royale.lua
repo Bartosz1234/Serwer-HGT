@@ -12,6 +12,7 @@ end
 
 function BRGame:addPlayer(player)
     table.insert(self.players, player)
+    player:setStorageValue(BRGAME_PLAYER_STORAGE, BRGAME_PLAYER_ACTIVE)
 end
 
 function BRGame:getPlayersString()
