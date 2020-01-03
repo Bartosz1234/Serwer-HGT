@@ -16,7 +16,6 @@ useAction = Action()
 local colorPlayer
 
 function useAction.onUse(player, item, fromPosition, itemEx, toPosition, isHotkey)
-    player:setOutfit({lookFeet=37, lookLegs=78, lookMount=0, lookHead=116, lookTypeEx=0, lookType=134, lookAddons=3, lookBody=120})
     changeColor(player:getName(), 1, "lookHead")
     changeColor(player:getName(), 3, "lookBody")
     changeColor(player:getName(), 5, "lookLegs")
@@ -27,8 +26,11 @@ function useAction.onUse(player, item, fromPosition, itemEx, toPosition, isHotke
 end
 
 
-local colors = {
+local colors_bw = {
     0, 19, 38, 57, 76, 95, 114
+}
+local colors_green = {
+    5, 25, 44, 63, 82, 101, 120
 }
 
 function changeColor(player, value, outfitPos)
@@ -36,13 +38,13 @@ function changeColor(player, value, outfitPos)
     if myPlayer == nil then
         return
     end
-    if value > #colors then
+    if value > #colors_bw then
         value = 1
     end
     local outfit = myPlayer:getOutfit()
-    outfit[outfitPos] = colors[value];
+    outfit[outfitPos] = colors_bw[value];
     myPlayer:setOutfit(outfit)
-    addEvent(changeColor, 100, myPlayer:getName(), value + 1, outfitPos)
+    addEvent(changeColor, 50, myPlayer:getName(), value + 1, outfitPos)
 end
 
 useAction:id(2746)

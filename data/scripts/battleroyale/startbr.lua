@@ -22,7 +22,7 @@ function setupEquipment(player)
 end
 
 function setupSkills(player)
-    setExp(player, 1847300)
+    setExp(player, 1328800)
     player:setVocation(5)
 
     -- Just adding magic level to make sure we're at least at a base 50
@@ -64,7 +64,11 @@ function setupPlayers(brGame)
 end
 
 function action.onSay(player, words, param)
-    mprint(player, "Starting Battle Royale game with ID 15")
+    if param == '' then
+        mprint(player, "You must enter an ID to start a Battle Royale Game!")
+        return
+    end
+    mprint(player, "Starting Battle Royale game with ID " .. param)
     local brGame = BRGame:create(param)
     setupPlayers(brGame)
     brGame:startGame(brGame)
