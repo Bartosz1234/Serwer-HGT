@@ -6,6 +6,16 @@ function getBRGame(id)
     return BRGames[tonumber(id)]
 end
 
+function getBRGameWithPlayer(player)
+    for k, v in pairs(BRGames) do
+        for _, gamePlayer in pairs(v:getPlayers()) do
+            if gamePlayer == player then
+                return v
+            end
+        end
+    end
+    return nil
+end
 
 function BRGame:create(gameId)
     local instance = {
@@ -18,6 +28,7 @@ function BRGame:create(gameId)
     table.insert(BRGames, gameId, instance)
     return instance
 end
+
 
 function BRGame:startGame(gameInstance)
     self.running = 1
@@ -36,7 +47,7 @@ end
 function BRGame:getPlayersString()
     local val = ""
     for i = 1, #self.players do
-        val = val .. self.players[i]:getName() .. ": " .. self.players[i]:getHealth() .. ", "
+        val = val .. self.players[i]:getName() .. ", "
     end
     return val
 end
@@ -51,5 +62,22 @@ end
 
 function BRGame.tickEvent(self)
     for i = 1, #self.players do
+    end
+end
+
+function BRGame:getPlayers()
+    return self.players
+end
+
+function BRGame:getGameId()
+    return self.gameId
+end
+
+function BRGame:removePlayer(player)
+    for k, v in pairs(self.players) do
+        if v == player then
+            table.remove(self.players, k)
+            return
+        end
     end
 end

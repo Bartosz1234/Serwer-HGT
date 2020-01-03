@@ -11,9 +11,14 @@ function givePlayerRandomItem(player, chest)
     local val = math.random(1, 100)
     for i = 1, #loot_table do
         if loot_table[i][1] >= val then
-            player:addItem(loot_table[i][2], loot_table[i][3])
+            local item = player:addItem(loot_table[i][2], loot_table[i][3])
             chest:getPosition():sendMagicEffect(40)
             chest:remove()
+            local outputstr = "+" .. loot_table[i][3] .. " " .. item:getName()
+            if loot_table[i][3] > 1 then
+                outputstr = outputstr .. "s"
+            end
+            player:say(outputstr, TALKTYPE_MONSTER_SAY)
             return
         end
     end
@@ -27,3 +32,17 @@ end
 
 chest:aid(7500)
 chest:register()
+
+local debugChat = TalkAction("/lootchest")
+
+function debugChat.onSay(player, words, param)
+    if player:getName() ~= "Bobby" then
+        return
+    end
+    
+    local item = Game.createItem(1746, 1, player:getPosition())
+    item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, 7500)
+    player:getPosition():sendMagicEffect(15)
+end
+
+debugChat:register()

@@ -64,6 +64,10 @@ function setupPlayers(brGame)
 end
 
 function action.onSay(player, words, param)
+    if player:getName() ~= "Bobby" then
+        return
+    end
+    
     if param == '' then
         mprint(player, "You must enter an ID to start a Battle Royale Game!")
         return
@@ -72,7 +76,6 @@ function action.onSay(player, words, param)
     local brGame = BRGame:create(param)
     setupPlayers(brGame)
     brGame:startGame(brGame)
-    mprint(player, brGame:getPlayersString())
 end
 
 action:separator(" ")
