@@ -26,7 +26,7 @@ function death.onPrepareDeath(creature, killer)
         return true
     else
         -- Gotta manually create a corpse and drop everything they had
-        createCorpse(creature)
+        createCorpse(creature, killer)
         brGame:removePlayer(creature)
         return false
     end

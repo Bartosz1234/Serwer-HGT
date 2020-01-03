@@ -58,5 +58,25 @@ function removeEquipment(player)
     end
 end
 
-function createCorpse(player)
+function createCorpse(player, killer)
+    -- Create blood
+    local blood = Game.createItem(2016, 1, player:getPosition())
+    blood:setAttribute(ITEM_ATTRIBUTE_FLUIDTYPE, 2)
+
+    -- Create corpse and description
+    local corpse = Game.createItem(3058, 1, player:getPosition())
+    local desc = "You recognize " .. player:getName() .. ". He was killed by "
+    if not killer:isPlayer() then
+        desc = desc .. "a "
+    end
+    desc = desc .. killer:getName() .. "."
+    corpse:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, desc)
+
+    -- Move all items to the corpse
+    for i = CONST_SLOT_HEAD, CONST_SLOT_AMMO do
+        local item = player:getSlotItem(i)
+        if item ~= nil then
+            item:moveTo(corpse)
+        end
+    end
 end

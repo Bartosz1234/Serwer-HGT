@@ -8,7 +8,6 @@ function action.onSay(player, words, param)
     if param == '' then
         return
     end
-    mprint(player, "here")
 
     local monster = MonsterType(param)
     if not monster then
