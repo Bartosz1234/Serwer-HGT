@@ -46,7 +46,7 @@ function BRGame:startGame(gameInstance)
         removeAllConditions(v)
     end
 
-    self.setupChests(self)
+    self:setupChests()
 end
 
 
@@ -199,11 +199,11 @@ function BRGame:containsMonster(monster)
     return -1
 end
 
-function BRGame.setupChests(self)
+function BRGame:setupChests()
     for k, v in pairs(getChestSpawnPoints()) do
         local val = math.random(1, 2)
         if (val == 1) then
-            spawnChest(v)
+            self:spawnChest(v)
         else
             self:doSpawnChest(v)
         end
