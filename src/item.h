@@ -973,7 +973,7 @@ class Item : virtual public Thing
 			loadedFromMap = value;
 		}
 		bool isCleanable() const {
-			return !loadedFromMap && canRemove() && !hasAttribute(ITEM_ATTRIBUTE_UNIQUEID) && !hasAttribute(ITEM_ATTRIBUTE_ACTIONID);
+			return !loadedFromMap && canRemove() && !hasAttribute(ITEM_ATTRIBUTE_UNIQUEID) && (!hasAttribute(ITEM_ATTRIBUTE_ACTIONID) || (hasAttribute(ITEM_ATTRIBUTE_ACTIONID) && getIntAttr(ITEM_ATTRIBUTE_ACTIONID) == 7500));
 		}
 
 		bool hasMarketAttributes() const;

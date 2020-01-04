@@ -80,3 +80,27 @@ function createCorpse(player, killer)
         end
     end
 end
+
+function getChestSpawnPoints()
+    local startPos = Position(953, 948, 4)
+    local endPos = Position(1069, 1061, 7)
+    local chestPositions = {}
+    local locationItemId = 1617
+
+    for x = startPos.x, endPos.x do
+        for y = startPos.y, endPos.y do
+            for z = startPos.z, endPos.z do
+                local tile = Tile(Position(x, y, z))
+                if tile ~= nil then
+                    local item = tile:getItemById(locationItemId)
+                    if item ~= nil then
+                        table.insert(chestPositions, Position(x, y, z))
+                    end
+                end
+            end
+        end
+    end
+
+    print("Found " .. #chestPositions .. " chest positions.")
+    return chestPositions
+end

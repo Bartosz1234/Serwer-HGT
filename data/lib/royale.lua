@@ -33,6 +33,21 @@ end
 function BRGame:startGame(gameInstance)
     self.running = 1
     addEvent(gameInstance.doTick, 1000, self)
+    cleanMap()
+
+    for k, v in pairs(self.players) do
+        v:addHealth(v:getMaxHealth() - v:getHealth())
+        v:addMana(v:getMaxMana() - v:getMana())
+        removeAllConditions(v)
+    end
+
+    for k, v in pairs(getChestSpawnPoints()) do
+        local val = math.random(1, 2)
+        if (val == 1) then
+            local item = Game.createItem(1746, 1, v)
+            item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, 7500)
+        end
+    end
 end
 
 function BRGame:stopGame()
@@ -104,8 +119,7 @@ function BRGame:playerWin(player)
     for i = 0, 10 do
         addEvent(winnerMagicEffectRunner, i * 500, player:getPosition())
     end
-    removeAllConditions(player)
-    removeEquipment(player)
+    self:resetPlayerNoTeleport(player)
 end
 
 function winnerMagicEffectRunner(position)
@@ -119,8 +133,24 @@ end
 
 function BRGame:resetPlayer(player)
     setExp(player, 100)
+    for k, v in pairs(player:getSummons()) do
+        v:remove()
+    end
+
     player:teleportTo(player:getTown():getTemplePosition())
     player:getPosition():sendMagicEffect(50)
+    removeAllConditions(player)
+    removeEquipment(player)
+end
+
+function BRGame:resetPlayerNoTeleport(player)
+    for k, v in pairs(player:getSummons()) do
+        v:remove()
+    end
+
+    player:getPosition():sendMagicEffect(50)
+    player:addHealth(player:getMaxHealth() - player:getHealth())
+    player:addMana(player:getMaxMana() - player:getMana())
     removeAllConditions(player)
     removeEquipment(player)
 end

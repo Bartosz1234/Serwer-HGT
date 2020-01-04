@@ -16,7 +16,7 @@ function action.onSay(player, words, param)
 
     local item = player:addItem(5952, 1)
     player:getPosition():sendMagicEffect(15)
-    item:setAttribute(ITEM_ATTRIBUTE_NAME, "Scroll of Summon " .. param)
+    item:setAttribute(ITEM_ATTRIBUTE_NAME, "scroll of summon " .. param)
 end
 
 action:separator(" ")
@@ -44,6 +44,7 @@ function scroll.onUse(player, item, fromPosition, target, toPosition, isHotkey)
         return
     end
     summon:getPosition():sendMagicEffect(12)
+    summon:changeSpeed(summon:getSpeed())
     player:getPosition():sendMagicEffect(6)
 end
 
