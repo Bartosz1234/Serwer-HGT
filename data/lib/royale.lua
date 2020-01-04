@@ -2,6 +2,9 @@ BRGame = {}
 BRGame.__index = BRGame
 BRGames = {} -- Global list of games currently running
 
+-- Tick rate things
+local monster_tick = 10
+
 function getBRGame(id)
     return BRGames[tonumber(id)]
 end
@@ -22,7 +25,8 @@ function BRGame:create(gameId)
         gameId = tonumber(gameId),
         players = {},
         tick = 0,
-        running = 0
+        running = 0,
+        monsters = {}
     }
     setmetatable(instance, BRGame)
     table.insert(BRGames, gameId, instance)
@@ -51,8 +55,16 @@ function BRGame:startGame(gameInstance)
 end
 
 function BRGame:stopGame()
+    print("Stopping game " .. self.gameId)
     for k, v in pairs(self.players) do
         self:removePlayer(v)
+    end
+
+    print("Monsters count: " .. #self.monsters)
+    for k, v in pairs(self.monsters) do
+        if v ~= nil then
+            v:remove()
+        end
     end
 end
 
@@ -79,6 +91,10 @@ end
 
 function BRGame.tickEvent(self)
     for i = 1, #self.players do
+        if self.tick % monster_tick == 0 then
+            local mon = spawnRandomMonsterNearPlayer(self.players[i])
+            table.insert(self.monsters, mon)
+        end
     end
 end
 
@@ -103,11 +119,13 @@ function BRGame:removePlayer(player)
         for k, v in pairs(self.players) do
             mprint(v, "You win the Battle Royale!")
             self:playerWin(v)
+            self:stopGame()
             BRGames[self.gameId] = nil
             break
         end
     elseif #self.players == 0 then
         print("Ending game "  .. self.gameId .. " as there are no players left.")
+        self:stopGame()
         BRGames[self.gameId] = nil
     end
 end

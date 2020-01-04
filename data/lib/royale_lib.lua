@@ -1,3 +1,9 @@
+local monster_table = {
+    {40, 50, "Dragon"},
+    {47, 60, "Hydra"},
+    {50, 60, "Dragon Lord"}
+}
+
 -- Splits a string with spaces
 function split(string)
     local output = {}
@@ -109,6 +115,18 @@ function getChestSpawnPoints()
     return chestPositions
 end
 
+function spawnRandomMonsterNearPlayer(player, monstersTableToInsert)
+    local monsters = {}
+    for i = 1, #monster_table do
+        if player:getLevel() >= monster_table[i][1] and player:getLevel() <= monster_table[i][2] then
+            table.insert(monsters, monster_table[i][3])
+        end
+    end
+
+    local val = math.random(1, #monsters)
+    return spawnMonsterNearPlayer(monsters[val], player)
+end
+
 function spawnMonsterNearPlayer(monsterName, player)
     local doSpawn = true
     local tries = 0
@@ -133,9 +151,10 @@ function spawnMonsterNearPlayer(monsterName, player)
         local position = Position(player:getPosition().x + offset.x, player:getPosition().y + offset.y, player:getPosition().z)
         local monster = Game.createMonster(monsterName, position, true)
         tries = tries + 1
-        if monster then
+        if monster ~= nil then
             position:sendMagicEffect(11)
             doSpawn = false
+            return monster
         end
     end
 end
