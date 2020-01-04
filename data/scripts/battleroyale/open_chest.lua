@@ -68,7 +68,6 @@ function setupScroll(item, scroll_type)
 end
 
 function chest.onUse(player, item, fromPosition, itemEx, toPosition, isHotkey) -- now we can design the action itself
-    mprint(player, "We used this item: " .. item.itemid)
     givePlayerRandomItem(player, item)    
     return true
 end
