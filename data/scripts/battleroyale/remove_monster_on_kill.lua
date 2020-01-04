@@ -1,11 +1,32 @@
 local action = CreatureEvent("BRCreatureKill")
 
 function action.onKill(creature, target)
+    local position = target:getPosition()
+
+    -- Scroll creation chance
+    local randScroll = math.random(1, 5)
+    if randScroll == 1 then
+        addEvent(createScrollOnMonster, 100, position, target:getName())
+    end
+
+    -- Remove monster from BRGame instance
     local brGame = getBRGameWithPlayerName(creature:getName())
     if brGame ~= nil then
         local val = brGame:tryRemoveMonster(target)
     end
     return true
+end
+
+function createScrollOnMonster(position, creatureName)
+    local item = Game.createItem(5952, 1, position)
+    item:setAttribute(ITEM_ATTRIBUTE_NAME, "scroll of summon " .. creatureName)
+    addEvent(sendMagic, 1, position, 40)
+    addEvent(sendMagic, 300, position, 40)
+    addEvent(sendMagic, 600, position, 40)
+end
+
+function sendMagic(position, effect)
+    position:sendMagicEffect(effect)
 end
 
 action:register()

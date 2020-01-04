@@ -62,14 +62,14 @@ function BRGame:stopGame()
         self:resetPlayer(v)
     end
 
-    print("Monsters count: " .. #self.monsters)
-    for k, v in pairs(self.monsters) do
-        if v ~= nil then
-            print("Removing monster " .. v:getName())
-            v:addHealth(-9999999999)
-        end
-    end
-    print("made it here?")
+    --print("Monsters count: " .. #self.monsters)
+    --for k, v in pairs(self.monsters) do
+    --    if v ~= nil then
+    --        print("Removing monster " .. v:getName())
+    --        v:addHealth(-9999999999)
+    --    end
+    --end
+    destroyAllMonsters()
 
     BRGames[self.gameId] = nil
     setmetatable(self, nil)
