@@ -65,11 +65,15 @@ function createCorpse(player, killer)
 
     -- Create corpse and description
     local corpse = Game.createItem(3058, 1, player:getPosition())
-    local desc = "You recognize " .. player:getName() .. ". He was killed by "
-    if not killer:isPlayer() then
-        desc = desc .. "a "
+    local desc = "You recognize " .. player:getName() .. "."
+
+    if killer ~= nil then
+        desc = desc .. " He was killed by "
+        if not killer:isPlayer() then
+            desc = desc .. "a "
+        end
+        desc = desc .. killer:getName() .. "."
     end
-    desc = desc .. killer:getName() .. "."
     corpse:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, desc)
 
     -- Move all items to the corpse
