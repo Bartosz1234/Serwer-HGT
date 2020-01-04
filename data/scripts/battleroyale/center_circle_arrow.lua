@@ -16,6 +16,9 @@ function action.onUse(player, item, fromPosition, itemEx, toPosition, isHotkey)
             end
         end
     end
+
+    item:getPosition():sendMagicEffect(5)
+    item:remove()
 end
 
 function showEffect(position)
