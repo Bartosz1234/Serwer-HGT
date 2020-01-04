@@ -301,7 +301,7 @@ function BRGame.circleTick(self, pos)
             end
 
             if (pos.x + pos.y) % 2 == self.tick % 2 then
-                pos:sendMagicEffect(21)
+                pos:sendMagicEffect(55)
             end
 
             local creatures = tile:getCreatures()
