@@ -3,7 +3,7 @@ BRGame.__index = BRGame
 BRGames = {} -- Global list of games currently running
 
 -- Tick rate things
-local monster_tick = 10
+local monster_tick = 13
 
 function getBRGame(id)
     return BRGames[tonumber(id)]
@@ -51,10 +51,8 @@ end
 
 function BRGame:stopGame()
     self.running = 0
-
-    print("Stopping game " .. self.gameId)
     for k, v in pairs(self.players) do
-        self:resetPlayer(v)
+        self:playerWin(v)
     end
 
     --print("Monsters count: " .. #self.monsters)
@@ -120,9 +118,9 @@ function BRGame:removePlayer(player)
 
     if #self.players == 1 then
         for k, v in pairs(self.players) do
-            mprint(v, "You win the Battle Royale!")
             self:playerWin(v)
             self:stopGame()
+            mprint(v, "You win the Battle Royale!")
             BRGames[self.gameId] = nil
             break
         end
@@ -160,6 +158,9 @@ function BRGame:resetPlayer(player)
 
     player:teleportTo(player:getTown():getTemplePosition())
     player:getPosition():sendMagicEffect(50)
+    player:changeSpeed(-1 * player:getStorageValue(HASTE_STORAGE))
+    player:setStorageValue(HASTE_STORAGE, 0)
+    player:setStorageValue(3001, 1)
     removeAllConditions(player)
     removeEquipment(player)
 end
@@ -172,6 +173,9 @@ function BRGame:resetPlayerNoTeleport(player)
     player:getPosition():sendMagicEffect(50)
     player:addHealth(player:getMaxHealth() - player:getHealth())
     player:addMana(player:getMaxMana() - player:getMana())
+    player:changeSpeed(-1 * player:getStorageValue(HASTE_STORAGE))
+    player:setStorageValue(HASTE_STORAGE, 0)
+    player:setStorageValue(3001, 1)
     removeAllConditions(player)
     removeEquipment(player)
 end

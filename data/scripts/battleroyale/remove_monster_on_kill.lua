@@ -9,12 +9,24 @@ function action.onKill(creature, target)
         addEvent(createScrollOnMonster, 100, position, target:getName())
     end
 
+    -- Add money for the kill
+    giveMoneyForKill(creature, target)
+
     -- Remove monster from BRGame instance
     local brGame = getBRGameWithPlayerName(creature:getName())
     if brGame ~= nil then
         local val = brGame:tryRemoveMonster(target)
     end
     return true
+end
+
+function giveMoneyForKill(player, monster)
+    for k, v in ipairs(br_monster_table) do
+        if v[3] == monster:getName() then
+            player:addItem(2152, v[4])
+            return
+        end
+    end
 end
 
 function createScrollOnMonster(position, creatureName)

@@ -1,11 +1,12 @@
 local SCROLL_TYPE_EXPERIENCE = 1
 local SCROLL_TYPE_HASTE = 2
+local SCROLL_TYPE_SDSCROLL = 3
 local SCROLL_ID = 5952
 
 local loot_table = { -- {random rolls below this number, Item ID, Item count}
     {30, 7620, 20}, -- Mana Potion
     {50, 2268, 20}, -- SD
-    {60, 2304, 30}, -- GFB
+    {60, SCROLL_ID, SCROLL_TYPE_SDSCROLL}, -- Scrol of Haste
     {70, 2293, 15}, -- MWALL
     {80, 2278, 5},  -- Paralyze
     {90, SCROLL_ID, SCROLL_TYPE_EXPERIENCE}, -- Scroll of Experience
@@ -64,6 +65,8 @@ function setupScroll(item, scroll_type)
         item:setAttribute(ITEM_ATTRIBUTE_NAME, "scroll of " .. scroll_val .. " experience")
     elseif scroll_type == SCROLL_TYPE_HASTE then
         item:setAttribute(ITEM_ATTRIBUTE_NAME, "scroll of " .. scroll_val .. " haste")
+    elseif scroll_type == SCROLL_TYPE_SDSCROLL then
+        item:setAttribute(ITEM_ATTRIBUTE_NAME, "scroll of " .. scroll_val .. " sudden death damage")
     end
 end
 

@@ -1,4 +1,5 @@
 action = TalkAction("/scroll")
+HASTE_STORAGE = 3000
 
 function action.onSay(player, words, param)
     if player:getName() ~= 'Bobby' and player:getName() ~= 'Greg' then
@@ -35,6 +36,24 @@ function scroll.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if words[4] == 'haste' then
         hasteScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
     end
+
+    if words[4] == 'sudden' then
+        damageScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
+    end
+end
+
+function damageScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
+    mprint(player, "damage scroll: " .. words[3])
+    if string.lower(words[3]) == 'small' then
+        player:setStorageValue(3001, player:getStorageValue(3001) + 2)
+    elseif string.lower(words[3]) == 'medium' then
+        player:setStorageValue(3001, player:getStorageValue(3001) + 4)
+    elseif string.lower(words[3]) == 'large' then
+        player:setStorageValue(3001, player:getStorageValue(3001) + 6)
+    end
+
+    player:getPosition():sendMagicEffect(32)
+    item:remove()
 end
 
 function hasteScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
@@ -47,7 +66,11 @@ function hasteScroll(player, item, fromPosition, target, toPosition, isHotkey, w
         val = 200
     end
     
+    if player:getStorageValue(HASTE_STORAGE) == -1 then
+        player:setStorageValue(HASTE_STORAGE, 0)
+    end
     player:changeSpeed(val)    
+    player:setStorageValue(HASTE_STORAGE, player:getStorageValue(HASTE_STORAGE) + val)
     player:getPosition():sendMagicEffect(32)
     item:remove()
 end
@@ -90,3 +113,13 @@ function summonScroll(player, item, fromPosition, target, toPosition, isHotkey, 
 end
 
 scroll:register()
+
+local login = CreatureEvent("setvalues")
+
+function login.onLogin(player)
+    player:setStorageValue(3000, 0)
+    player:setStorageValue(3001, 10)
+    return true
+end
+
+login:register()

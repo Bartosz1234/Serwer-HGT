@@ -6,7 +6,7 @@ combat:setParameter(COMBAT_PARAM_DISTANCEEFFECT, CONST_ANI_SUDDENDEATH)
 function onGetFormulaValues(player, level, magicLevel)
 	local min = (level / 5) + (magicLevel * 4.3) + 32
 	local max = (level / 5) + (magicLevel * 7.4) + 48
-	return -min, -max
+	return -min * (player:getStorageValue(3001) / 10), -max * (player:getStorageValue(3001) / 10)
 end
 
 combat:setCallback(CALLBACK_PARAM_LEVELMAGICVALUE, "onGetFormulaValues")

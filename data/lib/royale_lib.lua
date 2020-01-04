@@ -1,7 +1,11 @@
-local monster_table = {
-    {40, 50, "Dragon"},
-    {47, 60, "Hydra"},
-    {50, 60, "Dragon Lord"}
+br_monster_table = {
+    {40, 50, "Dragon", 5},
+    {50, 60, "Dragon Lord", 10},
+    {60, 70, "Hydra", 20},
+    {50, 60, "Giant Spider", 7},
+    {70, 80, "Serpent Spawn", 25},
+    {80, 90, "Behemoth", 35},
+    {90, 999, "Demon", 50},
 }
 local startPos = Position(953, 948, 4)
 local endPos = Position(1069, 1061, 7)
@@ -137,9 +141,9 @@ end
 
 function spawnRandomMonsterNearPlayer(player, monstersTableToInsert)
     local monsters = {}
-    for i = 1, #monster_table do
-        if player:getLevel() >= monster_table[i][1] and player:getLevel() <= monster_table[i][2] then
-            table.insert(monsters, monster_table[i][3])
+    for i = 1, #br_monster_table do
+        if player:getLevel() >= br_monster_table[i][1] and player:getLevel() <= br_monster_table[i][2] then
+            table.insert(monsters, br_monster_table[i][3])
         end
     end
 
