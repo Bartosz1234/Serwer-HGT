@@ -56,7 +56,7 @@ end
 
 function BRGame:stopGame()
     self.running = 0
-    
+
     print("Stopping game " .. self.gameId)
     for k, v in pairs(self.players) do
         self:resetPlayer(v)
@@ -64,7 +64,7 @@ function BRGame:stopGame()
 
     print("Monsters count: " .. #self.monsters)
     for k, v in pairs(self.monsters) do
-        if v then
+        if v ~= nil then
             print("Removing monster " .. v:getName())
             v:addHealth(-9999999999)
         end
@@ -179,4 +179,22 @@ function BRGame:resetPlayerNoTeleport(player)
     player:addMana(player:getMaxMana() - player:getMana())
     removeAllConditions(player)
     removeEquipment(player)
+end
+
+function BRGame:tryRemoveMonster(monster)
+    local index = self:containsMonster(monster)
+    if index ~= -1 then
+        table.remove(self.monsters, index)
+        return true
+    end
+    return false
+end
+
+function BRGame:containsMonster(monster)
+    for i = 1, #self.monsters do
+        if monster == self.monsters[i] then
+            return i
+        end
+    end
+    return -1
 end
