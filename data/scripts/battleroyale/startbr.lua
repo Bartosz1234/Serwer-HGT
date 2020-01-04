@@ -23,21 +23,12 @@ end
 
 function setupSkills(player)
     setExp(player, 1328800)
-    player:setVocation(5)
+    player:setVocation(6)
 
     -- Just adding magic level to make sure we're at least at a base 50
     for i = 0, 20 do
         if (player:getMagicLevel() < 50) then
             player:addManaSpent(100000)
-        end
-    end
-end
-
-function removeEquipment(player)
-    for i = CONST_SLOT_HEAD, CONST_SLOT_AMMO do
-        local item = player:getSlotItem(i)
-        if item ~= nil then
-            item:remove()
         end
     end
 end

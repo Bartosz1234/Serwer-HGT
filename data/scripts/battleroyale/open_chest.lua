@@ -1,11 +1,11 @@
 local chest = Action()
 
-local loot_table = {
-    {30, 7620, 20}, -- {random rolls below this number, Item ID, Item count}
-    {50, 2268, 20},
-    {60, 2304, 30},
-    {80, 2293, 15},
-    {100, 2376, 1}
+local loot_table = { -- {random rolls below this number, Item ID, Item count}
+    {30, 7620, 20}, -- Mana Potion
+    {50, 2268, 20}, -- SD
+    {60, 2304, 30}, -- GFB
+    {80, 2293, 15}, -- MWALL
+    {100, 2278, 5}  -- Paralyze
 }
 
 function givePlayerRandomItem(player, chest)
