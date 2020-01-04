@@ -11,7 +11,6 @@ function action.onSay(player, words, param)
     if brGame ~= nil then
         mprint(player, "Stopping Battle Royale game: " .. id)
         brGame:stopGame()
-        BRGames[tonumber(id)] = nil
     end
 end
 

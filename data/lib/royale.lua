@@ -55,17 +55,24 @@ function BRGame:startGame(gameInstance)
 end
 
 function BRGame:stopGame()
+    self.running = 0
+    
     print("Stopping game " .. self.gameId)
     for k, v in pairs(self.players) do
-        self:removePlayer(v)
+        self:resetPlayer(v)
     end
 
     print("Monsters count: " .. #self.monsters)
     for k, v in pairs(self.monsters) do
-        if v ~= nil then
-            v:remove()
+        if v then
+            print("Removing monster " .. v:getName())
+            v:addHealth(-9999999999)
         end
     end
+    print("made it here?")
+
+    BRGames[self.gameId] = nil
+    setmetatable(self, nil)
 end
 
 function BRGame:addPlayer(player)
@@ -82,6 +89,7 @@ function BRGame:getPlayersString()
 end
 
 function BRGame.doTick(self)
+    
     if self.running == 1 then
         self.tick = self.tick + 1
         self:tickEvent(self)
