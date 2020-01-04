@@ -4,6 +4,20 @@ BRGames = {} -- Global list of games currently running
 
 -- Tick rate things
 local monster_tick = 13
+local circle_tick_rate = 2
+
+local center_positions = {
+    Position(1011, 1026, 7),
+    Position(1052, 1026, 7),
+    Position(1051, 989, 7),
+    Position(1020, 1002, 7),
+    Position(989, 1043, 7),
+    Position(972, 1024, 7),
+    Position(991, 1009, 7),
+    Position(974, 987, 7),
+    Position(1006, 963, 7),
+    Position(1033, 974, 7),
+}
 
 function getBRGame(id)
     return BRGames[tonumber(id)]
@@ -27,7 +41,9 @@ function BRGame:create(gameId)
         tick = 0,
         running = 0,
         monsters = {},
-        chests = {}
+        chests = {},
+        center = Position(1011, 1026, 7), -- Set in startGame()
+        radius = 200
     }
     setmetatable(instance, BRGame)
     table.insert(BRGames, gameId, instance)
@@ -36,6 +52,9 @@ end
 
 
 function BRGame:startGame(gameInstance)
+    self.center = center_positions[math.random(1, #center_positions)]
+    print ("Starting game with ID " .. self.gameId .. " at center position (" .. self.center.x ..", " .. self.center.y .. ", " .. self.center.z .. ")")
+
     self.running = 1
     addEvent(gameInstance.doTick, 1000, self)
     cleanMap()
@@ -98,6 +117,8 @@ function BRGame.tickEvent(self)
             table.insert(self.monsters, mon)
         end
     end
+
+    self:renderCircle()
 end
 
 function BRGame:getPlayers()
@@ -223,7 +244,7 @@ end
 
 -- Actual API call for spawning a chest
 function BRGame:doSpawnChest(position)
-    addEvent(self.spawnChestEvent, math.random(60000, 180000), self, position)
+    addEvent(self.spawnChestEvent, math.random(60000, 120000), self, position)
 end
 
 function BRGame:spawnChest(position)
@@ -237,7 +258,7 @@ function BRGame:getChestsList()
 end
 
 function getBRGameWithChest(chest)
-    for _, game in pairs(BRGames) do
+for _, game in pairs(BRGames) do    
         for _, gameChest in pairs(game:getChestsList()) do
             if chest.getUniqueId() == gameChest.getUniqueId() then
                 return game
@@ -245,4 +266,52 @@ function getBRGameWithChest(chest)
         end
     end
     return nil
+end
+
+function BRGame:renderCircle()
+    if self.running == 0 then
+        return
+    end
+    print("circle radius: " .. self:getCircleRadius())
+      
+    for x = startPos.x, endPos.x do
+        for y = startPos.y, endPos.y do
+            for z = 4, 8 do
+                local pos = Position(x, y, z)
+                addEvent(self.circleTick, z * 300, self, pos)
+            end
+        end
+    end
+end
+
+function BRGame:getCircleRadius()
+    return math.floor(self.radius - (self.tick / circle_tick_rate))
+end
+
+function BRGame.circleTick(self, pos)
+    if self.running == 0 then
+        return
+    end
+    local tile = Tile(pos)
+
+    if tile ~= nil then
+        if distance(pos, self.center) > self:getCircleRadius() then
+            if tile:hasFlag(TILESTATE_PROTECTIONZONE) then
+                return
+            end
+
+            if (pos.x + pos.y) % 2 == self.tick % 2 then
+                pos:sendMagicEffect(21)
+            end
+
+            local creatures = tile:getCreatures()
+
+            if creatures ~= nil then
+                for _, creature in pairs(creatures) do
+                    creature:addHealth(-(creature:getMaxHealth() / 2))
+                end
+            end
+        end
+    end
+
 end

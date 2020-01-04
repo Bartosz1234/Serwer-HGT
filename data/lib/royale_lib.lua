@@ -7,8 +7,8 @@ br_monster_table = {
     {80, 90, "Behemoth", 35},
     {90, 999, "Demon", 50},
 }
-local startPos = Position(953, 948, 4)
-local endPos = Position(1069, 1061, 7)
+startPos = Position(953, 948, 4)
+endPos = Position(1069, 1061, 7)
 
 -- Splits a string with spaces
 function split(string)
@@ -183,7 +183,6 @@ function spawnMonsterNearPlayer(monsterName, player)
     end
 end
 
-function spawnChest(position)
-    local item = Game.createItem(1746, 1, position)
-    item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, 7500)
+function distance(a, b)
+    return math.sqrt(math.pow(b.x - a.x, 2) + math.pow(b.y - a.y, 2))
 end
