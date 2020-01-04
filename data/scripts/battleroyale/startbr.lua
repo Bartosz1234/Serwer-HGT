@@ -23,6 +23,7 @@ end
 
 function setupSkills(player)
     setExp(player, 1328800)
+    player:setMaxHealth(370)
     player:setVocation(6)
 
     -- Just adding magic level to make sure we're at least at a base 50

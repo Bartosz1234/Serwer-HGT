@@ -40,19 +40,35 @@ function scroll.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     if words[4] == 'sudden' then
         damageScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
     end
+
+    if words[4] == 'health' then
+        healthScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
+    end
 end
 
 function damageScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
-    mprint(player, "damage scroll: " .. words[3])
     if string.lower(words[3]) == 'small' then
-        player:setStorageValue(3001, player:getStorageValue(3001) + 2)
+        player:setStorageValue(3001, player:getStorageValue(3001) + 1)
     elseif string.lower(words[3]) == 'medium' then
-        player:setStorageValue(3001, player:getStorageValue(3001) + 4)
+        player:setStorageValue(3001, player:getStorageValue(3001) + 2)
     elseif string.lower(words[3]) == 'large' then
-        player:setStorageValue(3001, player:getStorageValue(3001) + 6)
+        player:setStorageValue(3001, player:getStorageValue(3001) + 3)
     end
 
     player:getPosition():sendMagicEffect(32)
+    item:remove()
+end
+
+function healthScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
+    if string.lower(words[3]) == 'small' then
+        player:setMaxHealth(player:getMaxHealth() + 100)
+    elseif string.lower(words[3]) == 'medium' then
+        player:setMaxHealth(player:getMaxHealth() + 200)
+    elseif string.lower(words[3]) == 'large' then
+        player:setMaxHealth(player:getMaxHealth() + 300)
+    end
+
+    player:getPosition():sendMagicEffect(5)
     item:remove()
 end
 
@@ -108,7 +124,7 @@ function summonScroll(player, item, fromPosition, target, toPosition, isHotkey, 
         return
     end
     summon:getPosition():sendMagicEffect(12)
-    summon:changeSpeed(summon:getSpeed())
+    summon:changeSpeed(summon:getSpeed() * 5)
     player:getPosition():sendMagicEffect(6)
 end
 
