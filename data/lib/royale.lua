@@ -288,6 +288,10 @@ function BRGame:getCircleRadius()
     return math.floor(self.radius - (self.tick / circle_tick_rate))
 end
 
+function BRGame:getCenter()
+    return self.center
+end
+
 function BRGame.circleTick(self, pos)
     if self.running == 0 then
         return
@@ -301,7 +305,7 @@ function BRGame.circleTick(self, pos)
             end
 
             if (pos.x + pos.y) % 2 == self.tick % 2 then
-                pos:sendMagicEffect(55)
+                pos:sendMagicEffect(18)
             end
 
             local creatures = tile:getCreatures()

@@ -216,3 +216,21 @@ function removeGates(startPos, endPos)
         end
     end
 end
+
+function posstr(position)
+    return "(" .. position.x .. ", " .. position.y .. ", " .. position.z .. ")"
+end
+
+function getDir(a, b)
+    local dist = distance(a, b)
+
+    local aPos = {x = a.x + .0, y = a.y + .0, a.z + .0}
+    local bPos = {x = b.x + .0, y = b.y + .0, b.z + .0}
+    local dir = {
+        x = (bPos.x - aPos.x) / dist,
+        y = (bPos.y - aPos.y) / dist,
+        z = 0
+    }
+    
+    return dir
+end

@@ -6,11 +6,12 @@ local SCROLL_ID = 5952
 
 local loot_table = { -- {random rolls below this number, Item ID, Item count}
     {25, 7620, 20}, -- Mana Potion
-    {30, SCROLL_ID, SCROLL_TYPE_HEALTH}, -- Mana Potion
+    {30, SCROLL_ID, SCROLL_TYPE_HEALTH}, -- Scroll of health
     {50, 2268, 20}, -- SD
-    {60, SCROLL_ID, SCROLL_TYPE_SDSCROLL}, -- Scrol of Haste
+    {60, SCROLL_ID, SCROLL_TYPE_SDSCROLL}, -- Scroll of Haste
     {70, 2293, 15}, -- MWALL
-    {80, 2278, 5},  -- Paralyze
+    {75, 2278, 5},  -- Paralyze
+    {80, 2352, 1},  -- Crystal Arrow
     {90, SCROLL_ID, SCROLL_TYPE_EXPERIENCE}, -- Scroll of Experience
     {100, SCROLL_ID, SCROLL_TYPE_HASTE} -- Scrol of Haste
 }
@@ -37,7 +38,9 @@ function givePlayerRandomItem(player, chest)
             else
                 count = loot_table[i][3]
                 item = player:addItem(loot_table[i][2], count)
+                setupAttributes(item)
             end
+
 
             chest:getPosition():sendMagicEffect(40)
             chest:remove()
@@ -51,6 +54,13 @@ function givePlayerRandomItem(player, chest)
         end
     end
 end 
+
+function setupAttributes(item)
+    if item:getId() == 2352 then -- Crystal arrow
+        item:setAttribute(ITEM_ATTRIBUTE_NAME, "pathfinder arrow")
+        item:setAttribute(ITEM_ATTRIBUTE_DESCRIPTION, "Finds the safest place around.")
+    end
+end
 
 function setupScroll(item, scroll_type)
     local scroll_val = "small"
