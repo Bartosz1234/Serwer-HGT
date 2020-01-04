@@ -55,7 +55,7 @@ function damageScroll(player, item, fromPosition, target, toPosition, isHotkey, 
         player:setStorageValue(3001, player:getStorageValue(3001) + 3)
     end
 
-    player:getPosition():sendMagicEffect(32)
+    player:getPosition():sendMagicEffect(18)
     item:remove()
 end
 
