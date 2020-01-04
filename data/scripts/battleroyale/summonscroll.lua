@@ -1,22 +1,16 @@
 action = TalkAction("/scroll")
 
-
 function action.onSay(player, words, param)
-    if player:getName() ~= 'Bobby' then
+    if player:getName() ~= 'Bobby' and player:getName() ~= 'Greg' then
         return
     end
     if param == '' then
         return
     end
 
-    local monster = MonsterType(param)
-    if not monster then
-        return
-    end
-
     local item = player:addItem(5952, 1)
     player:getPosition():sendMagicEffect(15)
-    item:setAttribute(ITEM_ATTRIBUTE_NAME, "scroll of summon " .. param)
+    item:setAttribute(ITEM_ATTRIBUTE_NAME, "scroll of " .. param)
 end
 
 action:separator(" ")
@@ -25,9 +19,56 @@ action:register()
 local scroll = Action()
 scroll:id(5952)
 
+
 function scroll.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local words = split(item:getName())
+    if words[3] == 'summon' then
+        summonScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
+        return true 
+    end
+
+    if words[4] == 'experience' then
+        expScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
+        return true 
+    end
+
+    if words[4] == 'haste' then
+        hasteScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
+    end
+end
+
+function hasteScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
+    local val = 0
+    if string.lower(words[3]) == 'small' then
+        val = 50
+    elseif string.lower(words[3]) == 'medium' then
+        val = 100
+    elseif string.lower(words[3]) == 'large' then
+        val = 200
+    end
+    
+    player:changeSpeed(val)    
+    player:getPosition():sendMagicEffect(32)
+    item:remove()
+end
+
+function expScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
+    local val = 0
+    if string.lower(words[3]) == 'small' then
+        val = 600000
+    elseif string.lower(words[3]) == 'medium' then
+        val = 1200000
+    elseif string.lower(words[3]) == 'large' then
+        val = 3000000
+    end
+    player:addExperience(val)
+    player:getPosition():sendMagicEffect(49)
+    item:remove()
+end
+
+function summonScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
     local name = ""
+
     for i = 4, #words do
         name = name .. words[i]
         if i < #words then
