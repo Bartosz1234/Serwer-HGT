@@ -23,7 +23,7 @@ function damageTile(position)
     position:sendMagicEffect(7)
 
     for k, v in pairs(Tile(position):getCreatures()) do
-        v:addHealth(-700)
+        v:addHealth(-10000)
     end
 end
 
