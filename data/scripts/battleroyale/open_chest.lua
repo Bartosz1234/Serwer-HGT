@@ -75,6 +75,9 @@ function setupScroll(item, scroll_type)
 end
 
 function chest.onUse(player, item, fromPosition, itemEx, toPosition, isHotkey) -- now we can design the action itself
+    local brGame = getBRGameWithChest(item)
+    brGame:doSpawnChest(item:getPosition())
+
     givePlayerRandomItem(player, item)    
     return true
 end

@@ -26,7 +26,8 @@ function BRGame:create(gameId)
         players = {},
         tick = 0,
         running = 0,
-        monsters = {}
+        monsters = {},
+        chests = {}
     }
     setmetatable(instance, BRGame)
     table.insert(BRGames, gameId, instance)
@@ -203,9 +204,9 @@ function BRGame.setupChests(self)
         local val = math.random(1, 2)
         if (val == 1) then
             spawnChest(v)
+        else
+            self:doSpawnChest(v)
         end
-
-        addEvent(self.spawnChestEvent, math.random(60000, 120000), self, v)
     end
 end
 
@@ -216,8 +217,32 @@ function BRGame.spawnChestEvent(self, position)
 
     local curChest = Tile(position):getItemById(1746)
     if curChest == nil then
-        spawnChest(position)
+        self:spawnChest(position)
     end
+end
 
-    addEvent(self.spawnChestEvent, math.random(60000, 120000), self, position)
+-- Actual API call for spawning a chest
+function BRGame:doSpawnChest(position)
+    addEvent(self.spawnChestEvent, math.random(60000, 180000), self, position)
+end
+
+function BRGame:spawnChest(position)
+    local item = Game.createItem(1746, 1, position)
+    item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, 7500)
+    table.insert(self.chests, item)
+end
+
+function BRGame:getChestsList()
+    return self.chests
+end
+
+function getBRGameWithChest(chest)
+    for _, game in pairs(BRGames) do
+        for _, gameChest in pairs(game:getChestsList()) do
+            if chest.getUniqueId() == gameChest.getUniqueId() then
+                return game
+            end
+        end
+    end
+    return nil
 end
