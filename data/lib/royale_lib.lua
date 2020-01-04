@@ -178,3 +178,8 @@ function spawnMonsterNearPlayer(monsterName, player)
         end
     end
 end
+
+function spawnChest(position)
+    local item = Game.createItem(1746, 1, position)
+    item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, 7500)
+end

@@ -45,14 +45,9 @@ function BRGame:startGame(gameInstance)
         removeAllConditions(v)
     end
 
-    for k, v in pairs(getChestSpawnPoints()) do
-        local val = math.random(1, 2)
-        if (val == 1) then
-            local item = Game.createItem(1746, 1, v)
-            item:setAttribute(ITEM_ATTRIBUTE_ACTIONID, 7500)
-        end
-    end
+    self.setupChests(self)
 end
+
 
 function BRGame:stopGame()
     self.running = 0
@@ -197,4 +192,28 @@ function BRGame:containsMonster(monster)
         end
     end
     return -1
+end
+
+function BRGame.setupChests(self)
+    for k, v in pairs(getChestSpawnPoints()) do
+        local val = math.random(1, 2)
+        if (val == 1) then
+            spawnChest(v)
+        end
+
+        addEvent(self.spawnChestEvent, math.random(60000, 120000), self, v)
+    end
+end
+
+function BRGame.spawnChestEvent(self, position)
+    if self.running == 0 then
+        return
+    end
+
+    local curChest = Tile(position):getItemById(1746)
+    if curChest == nil then
+        spawnChest(position)
+    end
+
+    addEvent(self.spawnChestEvent, math.random(60000, 120000), self, position)
 end
