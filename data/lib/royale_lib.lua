@@ -186,3 +186,33 @@ end
 function distance(a, b)
     return math.sqrt(math.pow(b.x - a.x, 2) + math.pow(b.y - a.y, 2))
 end
+
+function addGates(startPos, endPos)
+    local gate_id = 9486
+    for x = startPos.x, endPos.x do
+        for y = startPos.y, endPos.y do
+            for z = startPos.z, endPos.z do
+                local item = Tile(Position(x, y, z)):getItemById(gate_id)
+                if item == nil then
+                    Game.createItem(gate_id, 1, Position(x, y, z))
+                    Position(x, y, z):sendMagicEffect(11)
+                end
+            end
+        end
+    end
+end
+
+function removeGates(startPos, endPos)
+    local gate_id = 9486
+    for x = startPos.x, endPos.x do
+        for y = startPos.y, endPos.y do
+            for z = startPos.z, endPos.z do
+                local item = Tile(Position(x, y, z)):getItemById(gate_id)
+                if item ~= nil then
+                    item:remove()
+                    Position(x, y, z):sendMagicEffect(3)
+                end
+            end
+        end
+    end
+end
