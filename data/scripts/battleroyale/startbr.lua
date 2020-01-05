@@ -11,7 +11,11 @@ spawnpoints = {
 action = TalkAction("/startbr")
 
 function setupPlayer(player, index)
-    player:teleportTo(spawnpoints[index])
+    local indx = (index % (#spawnpoints + 1))
+    if indx == 0 then
+        indx = 1
+    end
+    player:teleportTo(spawnpoints[indx])
     removeEquipment(player)
     setupEquipment(player)
     setupSkills(player)
@@ -39,9 +43,6 @@ function setupPlayers(brGame)
     
     -- Move connected players to the spawn points
     for i = 1, #players do
-        if i > #spawnpoints then
-            break
-        end
         setupPlayer(players[i], i)
         brGame:addPlayer(players[i])
     end
