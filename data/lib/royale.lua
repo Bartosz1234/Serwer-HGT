@@ -15,6 +15,7 @@ local center_positions = {
     Position(972, 1024, 7),
     Position(991, 1009, 7),
     Position(974, 987, 7),
+    Position(996, 972, 7),
     Position(1006, 963, 7),
     Position(1033, 974, 7),
 }
