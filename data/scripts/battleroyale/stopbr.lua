@@ -1,7 +1,7 @@
 action = TalkAction("/stopbr")
 
 function action.onSay(player, words, param)
-    if player:getName() ~= "Bobby" then
+    if player:getName() ~= "Bobby" and player:getName() ~= "Mark" then
         return
     end
     
