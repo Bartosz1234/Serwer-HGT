@@ -29,7 +29,6 @@ function login.onLogin(player)
         player:addCondition(condition)
 
         showAccountModalWindow(player)
-        mprint(player, "Account manager logged in!")
     end
 
     return true 

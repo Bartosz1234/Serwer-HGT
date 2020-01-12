@@ -244,7 +244,7 @@ function getDir(a, b)
 end
 
 function isAlphaNum(sIn)
-    return (string.match(sIn,"[^%w]") == nil)
+    return (string.match(sIn,"[^%w%s]") == nil)
 end
 
 function isAlpha(sIn)
