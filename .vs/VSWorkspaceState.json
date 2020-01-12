@@ -1,9 +1,10 @@
 {
   "ExpandedNodes": [
     "",
-    "\\src",
+    "\\data",
+    "\\data\\scripts",
     "\\vc14"
   ],
-  "SelectedNode": "\\vc14\\theforgottenserver.vcxproj",
+  "SelectedNode": "\\data\\scripts\\accountmanager.lua",
   "PreviewInSolutionExplorer": false
 }

@@ -16,6 +16,7 @@ login:type("login")
 
 function login.onLogin(player)
     if player:getName() == "Account Manager" then
+        player:setDirection(2)
         info[player:getGuid()] = {
             accountName = "",
             password = "",
@@ -96,6 +97,12 @@ function modalWindow.onModalWindow(player, modalWindowId, buttonId, choiceId)
     if buttonId == 101 then
         player:remove()
     end
+
+    if buttonId == 102 then
+        local playerInfo = info[player:getGuid()]
+        createAccountAndPlayer(player, playerInfo.accountName, playerInfo.password, playerInfo.charName)
+    end
+
     return true
 end
 
@@ -124,7 +131,119 @@ move:type("stepout")
 function move.onStepOut(creature, item, fromPosition, toPosition)
     if creature:getName() == "Account Manager" then
         creature:teleportTo(fromPosition)
+        creature:setDirection(2)
+		showAccountModalWindow(creature)
     end
 end
 move:aid(3000)
 move:register()
+
+function createAccountAndPlayer(player, accountName, password, charName)
+    -- Optimize with only selecting what we need?
+    local accountsId = db.storeQuery("SELECT * FROM `accounts`;")
+    local playersId = db.storeQuery("SELECT * FROM `players`;")
+    
+    local isUniqueAccount = true
+    local isUniqueCharName = true
+    local maxAccountId = 0
+    local maxPlayerId = 0
+    local tmpAccountsId = accountsId
+    -- Get max account id + 1
+    if accountsId then
+            repeat
+            local dbAccountName = result.getDataString(accountsId, "name")
+            local accountId = result.getDataInt(accountsId, "id")
+            if accountId > maxAccountId then
+                maxAccountId = accountId
+            end
+            if accountName == dbAccountName then
+                isUniqueAccount = false
+                break
+            end
+        until not result.next(accountsId)
+    end
+
+    if not isUniqueAccount then
+        showErrorWindow(player, "Account name already exists!")
+        return
+    end
+
+    if playersId then
+        repeat
+            local playerName = result.getDataString(playersId, "name")
+            local playerId = result.getDataInt(playersId, "id")
+            if playerId > maxPlayerId then
+                maxPlayerId = playerId
+            end
+            if playerName:lower() == charName:lower() then
+                isUniqueCharName = false
+                break
+            end
+        until not result.next(playersId)
+    end
+
+    if not isUniqueCharName then
+        showErrorWindow(player, "Character name already exists!")
+    end
+
+    db.query("INSERT INTO `accounts` (`id`, `name`, `password`, `secret`, `type`, `premdays`, `lastday`, `email`, `creation`) VALUES ('" .. (maxAccountId + 1) .. "', '" .. accountName .. "', SHA1('" .. password .. "'), NULL, '1', '999', '0', '', '0');")
+    db.query("INSERT INTO `players` (`id`, `name`, `group_id`, `account_id`, `level`, `vocation`, `health`, `healthmax`, `experience`, `lookbody`, `lookfeet`, `lookhead`, `looklegs`, `looktype`, `lookaddons`, `maglevel`, `mana`, `manamax`, `manaspent`, `soul`, `town_id`, `posx`, `posy`, `posz`, `conditions`, `cap`, `sex`, `lastlogin`, `lastip`, `save`, `skull`, `skulltime`, `lastlogout`, `blessings`, `onlinetime`, `deletion`, `balance`, `offlinetraining_time`, `offlinetraining_skill`, `stamina`, `skill_fist`, `skill_fist_tries`, `skill_club`, `skill_club_tries`, `skill_sword`, `skill_sword_tries`, `skill_axe`, `skill_axe_tries`, `skill_dist`, `skill_dist_tries`, `skill_shielding`, `skill_shielding_tries`, `skill_fishing`, `skill_fishing_tries`) VALUES ('" .. (maxPlayerId + 1) .. "', '" .. charName .. "', '1', '" .. (maxAccountId + 1) .. "', '1', '0', '150', '150', '0', '0', '0', '0', '0', '136', '0', '0', '0', '0', '0', '0', '1', '0', '0', '0', 0x0, '40000', '1', '0', '0', '1', '0', '0', '0', '0', '0', '0', '0', '43200', '-1', '2520', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0');")
+    
+    showCompleteWindow(player)
+end
+
+-- Complete windows
+function showCompleteWindow(player)
+    player:registerEvent("modalWindowComplete")
+    local title = "Complete"
+    local desc = "Account creation was successful!"
+    mainWindow = ModalWindow(1000, title, desc)
+
+    mainWindow:addButton(100, "Logout")
+    mainWindow:setDefaultEnterButton(100)
+    mainWindow:setDefaultEscapeButton(100)
+
+    mainWindow:sendToPlayer(player)
+end
+
+local modalWindowComplete = CreatureEvent("modalWindowComplete")
+function modalWindowComplete.onModalWindow(player, modalWindowId, buttonId, choiceId)
+    if modalWindowId == mainWindowId then
+        player:unregisterEvent("modalWindowComplete")
+    end
+
+    if buttonId == 100 then 
+        player:remove()
+    end
+
+    return true
+end
+modalWindowComplete:register()
+
+-- Error windows
+function showErrorWindow(player, message)
+    player:registerEvent("modalWindowError")
+    local title = "Error creating account"
+    local desc = message
+    mainWindow = ModalWindow(1000, title, desc)
+
+    mainWindow:addButton(100, "Retry")
+    mainWindow:setDefaultEnterButton(100)
+    mainWindow:setDefaultEscapeButton(100)
+
+    mainWindow:sendToPlayer(player)
+end
+
+local modalWindowError = CreatureEvent("modalWindowError")
+function modalWindowError.onModalWindow(player, modalWindowId, buttonId, choiceId)
+    if modalWindowId == mainWindowId then
+        player:unregisterEvent("modalWindowError")
+    end
+
+    if buttonId == 100 then 
+        showAccountModalWindow(player)
+    end
+
+    return true
+end
+modalWindowError:register()
