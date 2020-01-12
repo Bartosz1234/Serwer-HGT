@@ -242,3 +242,20 @@ function getDir(a, b)
     
     return dir
 end
+
+function isAlphaNum(sIn)
+    return (string.match(sIn,"[^%w]") == nil)
+end
+
+function isAlpha(sIn)
+    return (string.match(sIn,"[^%w%d]") == nil)
+end
+
+function containsNumber(sIn)
+    for c in string.gmatch(sIn, ".") do
+        if tonumber(c) ~= nil then
+            return true
+        end
+    end
+    return false
+end

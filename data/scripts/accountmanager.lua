@@ -88,7 +88,7 @@ function modalWindow.onModalWindow(player, modalWindowId, buttonId, choiceId)
     end
 
     if buttonId == 100 then 
-        player:showTextDialog(1951, "", true, 20)
+        player:showTextDialog(1951, "", true, 17)
         player:registerEvent("EditText")
         player:setStorageValue(playerStorageId, choiceId + 1000)
         return true
@@ -139,6 +139,11 @@ move:aid(3000)
 move:register()
 
 function createAccountAndPlayer(player, accountName, password, charName)
+    -- Check alpha numeric
+    if not isAlphaNum(charName) or containsNumber(charName) then
+        showErrorWindow(player, "Character name must only contain letters!")
+    end
+
     -- Optimize with only selecting what we need?
     local accountsId = db.storeQuery("SELECT * FROM `accounts`;")
     local playersId = db.storeQuery("SELECT * FROM `players`;")
