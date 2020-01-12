@@ -19,6 +19,16 @@ local center_positions = {
     Position(1006, 963, 7),
     Position(1033, 974, 7),
 }
+spawnpoints = {
+    Position(1010, 1023, 7),
+    Position(1012, 1023, 7),
+    Position(1014, 1025, 7),
+    Position(1014, 1027, 7),
+    Position(1012, 1029, 7),
+    Position(1010, 1029, 7),
+    Position(1008, 1027, 7),
+    Position(1008, 1025, 7)
+}
 
 function getBRGame(id)
     return BRGames[tonumber(id)]
@@ -51,13 +61,64 @@ function BRGame:create(gameId)
     return instance
 end
 
+function setupPlayer(player, index)
+    local indx = (index % (#spawnpoints + 1))
+    if indx == 0 then
+        indx = 1
+    end
+    player:teleportTo(spawnpoints[indx])
+    removeEquipment(player)
+    setupEquipment(player)
+    setupSkills(player)
+end
+
+function setupEquipment(player)
+    player:addItem(1988, true, CONST_SLOT_BACKPACK, 0)
+end
+
+function setupSkills(player)
+    setExp(player, 1328800)
+    player:setMaxHealth(370)
+    player:setVocation(6)
+
+    -- Just adding magic level to make sure we're at least at a base 50
+    for i = 0, 20 do
+        if (player:getMagicLevel() < 50) then
+            player:addManaSpent(100000)
+        end
+    end
+end
+
+function BRGame:setupPlayers()
+    local players = Game.getPlayers()
+    
+    --TODO: Make it so its only players in a certain area
+    -- Move connected players to the spawn points
+    for i = 1, #players do
+        if players[i]:getName() ~= "Account Manager" and not players[i]:getGroup():getAccess() then
+            setupPlayer(players[i], i)
+            self:addPlayer(players[i])
+        end
+    end
+
+    -- Spawn magic effects at each position
+    for i = 1, #players do
+        if i > #spawnpoints then
+            break
+        end
+        doSendMagicEffect(spawnpoints[i], 50)
+    end
+end
 
 function BRGame:startGame(gameInstance)
+    self:setupPlayers()
+
     self.center = center_positions[math.random(1, #center_positions)]
     print ("Starting game with ID " .. self.gameId .. " at center position (" .. self.center.x ..", " .. self.center.y .. ", " .. self.center.z .. ")")
 
     self.running = 1
     addEvent(gameInstance.doTick, 1000, self)
+    addEvent(gameInstance.doCircleTick, 1000, self)
     cleanMap()
 
     for k, v in pairs(self.players) do
@@ -111,6 +172,15 @@ function BRGame.doTick(self)
     end
 end
 
+function BRGame.doCircleTick(self)
+    if self.running == 0 then
+        return
+    end
+
+    self:renderCircle()
+    addEvent(self.doCircleTick, 850, self)
+end
+
 function BRGame.tickEvent(self)
     for i = 1, #self.players do
         if self.tick % monster_tick == 0 then
@@ -118,8 +188,6 @@ function BRGame.tickEvent(self)
             table.insert(self.monsters, mon)
         end
     end
-
-    self:renderCircle()
 end
 
 function BRGame:getPlayers()
@@ -308,7 +376,7 @@ function BRGame.circleTick(self, pos)
             end
 
             if (pos.x + pos.y) % 2 == self.tick % 2 then
-                pos:sendMagicEffect(18)
+                pos:sendMagicEffect(38)
             end
 
             local creatures = tile:getCreatures()

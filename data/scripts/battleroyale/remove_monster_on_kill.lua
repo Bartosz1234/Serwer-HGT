@@ -4,7 +4,7 @@ function action.onKill(creature, target)
     local position = target:getPosition()
 
     -- Scroll creation chance
-    local randScroll = math.random(1, 5)
+    local randScroll = math.random(1, 10)
     if randScroll == 1 then
         addEvent(createScrollOnMonster, 100, position, target:getName())
     end

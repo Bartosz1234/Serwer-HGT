@@ -8,7 +8,9 @@ br_monster_table = {
     {90, 999, "Demon", 50},
 }
 startPos = Position(953, 948, 4)
-endPos = Position(1069, 1061, 7)
+endPos = Position(1065, 1073, 7)
+
+counter_ids = {1617, 1618, 1620, 1621}
 
 -- Splits a string with spaces
 function split(string)
@@ -71,10 +73,22 @@ end
 
 function removeEquipment(player)
     for i = CONST_SLOT_HEAD, CONST_SLOT_AMMO do
-        local item = player:getSlotItem(i)
-        if item ~= nil then
-            item:remove()
-        end
+--        if i ~= CONST_SLOT_BACKPACK then
+            local item = player:getSlotItem(i)
+            if item ~= nil then
+                item:remove()
+            end
+--        else
+--            local item = player:getSlotItem(i)
+--            for a = 1, item:getCapacity() do
+--                print("Checking item bp slot " .. a)
+--                local bp_item = item:getItem(a)
+--                if bp_item ~= nil then
+--                    print("bp item is not nil, id: " .. bp_item:getId())
+--                    bp_item:remove()
+--                end
+--            end
+--        end
     end
 end
 
@@ -114,9 +128,11 @@ function getChestSpawnPoints()
             for z = startPos.z, endPos.z do
                 local tile = Tile(Position(x, y, z))
                 if tile ~= nil then
-                    local item = tile:getItemById(locationItemId)
-                    if item ~= nil then
-                        table.insert(chestPositions, Position(x, y, z))
+                    for _, id in pairs(counter_ids) do
+                        local item = tile:getItemById(id)
+                        if item ~= nil then
+                            table.insert(chestPositions, Position(x, y, z))
+                        end
                     end
                 end
             end
