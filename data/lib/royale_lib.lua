@@ -259,3 +259,14 @@ function containsNumber(sIn)
     end
     return false
 end
+
+function setupSpawnInventory(player)
+    removeEquipment(player)
+    player:addItem(1988, 1)
+    player:addItem(7620, 1)
+    player:addItem(7589, 1)
+    player:addItem(7590, 1)
+    player:addItem(2268, 1)
+    player:addItem(2293, 1)
+    player:addItem(2278, 1)
+end

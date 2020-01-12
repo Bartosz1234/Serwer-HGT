@@ -186,6 +186,7 @@ function BRGame:resetPlayer(player)
     player:setStorageValue(3001, 10)
     removeAllConditions(player)
     removeEquipment(player)
+    setupSpawnInventory(player)
 end
 
 function BRGame:resetPlayerNoTeleport(player)
@@ -201,6 +202,7 @@ function BRGame:resetPlayerNoTeleport(player)
     player:setStorageValue(3001, 10)
     removeAllConditions(player)
     removeEquipment(player)
+    setupSpawnInventory(player)
 end
 
 function BRGame:tryRemoveMonster(monster)
