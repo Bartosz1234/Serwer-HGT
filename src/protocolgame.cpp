@@ -58,7 +58,7 @@ void ProtocolGame::login(const std::string& name, uint32_t accountId, OperatingS
 {
 	//dispatcher thread
 	Player* foundPlayer = g_game.getPlayerByName(name);
-	if (!foundPlayer || g_config.getBoolean(ConfigManager::ALLOW_CLONES)) {
+	if (!foundPlayer || g_config.getBoolean(ConfigManager::ALLOW_CLONES) || name == "Account Manager") {
 		player = new Player(getThis());
 		player->setName(name);
 

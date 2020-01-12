@@ -43,8 +43,10 @@ function setupPlayers(brGame)
     
     -- Move connected players to the spawn points
     for i = 1, #players do
-        setupPlayer(players[i], i)
-        brGame:addPlayer(players[i])
+        if players[i]:getName() ~= "Account Manager" and not players[i]:getGroup():getAccess() then
+            setupPlayer(players[i], i)
+            brGame:addPlayer(players[i])
+        end
     end
 
     -- Spawn magic effects at each position
