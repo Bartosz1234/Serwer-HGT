@@ -13,12 +13,20 @@ endPos = Position(1069, 1061, 7)
 -- Splits a string with spaces
 function split(string)
     local output = {}
-    for i in string.gmatch(param, "%S+") do
-        table.insert(i, output)
+    for i in string:gmatch("%S+") do
+        table.insert(output, i)
     end
     return output
 end
 
+-- Splits a string with spaces
+function splitLine(string)
+    local output = {}
+    for i in string:gmatch("[^\r\n]+") do
+        table.insert(output, i)
+    end
+    return output
+end
 -- Forces monster say on a player
 function mprint(player, words)
     player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, words)
