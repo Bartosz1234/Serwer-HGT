@@ -17,6 +17,7 @@ login:type("login")
 function login.onLogin(player)
     if player:getName() == "Account Manager" then
         player:setDirection(2)
+        player:teleportTo(player:getTown():getTemplePosition())
         info[player:getGuid()] = {
             accountName = "",
             password = "",
@@ -55,6 +56,16 @@ function showAccountModalWindow(player)
     player:registerEvent("modalWindowMain")
     local playerInfo = info[player:getGuid()]
 
+    if playerInfo.accountName == nil then
+        playerInfo.accountName = ""
+    end   
+    if playerInfo.password == nil then
+        playerInfo.password = ""
+    end   
+    if playerInfo.charName == nil then
+        playerInfo.charName = ""
+    end
+
     local accountText = "Account: " .. playerInfo.accountName .. "\nPassword: " .. playerInfo.password .. "\nCharacter: " .. playerInfo.charName
     local line = "--------------------"
     
@@ -67,14 +78,16 @@ function showAccountModalWindow(player)
     mainWindow:addChoice(2, "Enter Password")
     mainWindow:addChoice(3, "Enter Character Name")
 
-    if playerInfo.accountName ~= "" and playerInfo.password ~= "" and playerInfo.charName ~= "" then
-        mainWindow:addButton(102, "Create")
-    end
-
     mainWindow:addButton(100, "Enter")
     mainWindow:addButton(101, "Cancel")
     mainWindow:setDefaultEnterButton(100)
     mainWindow:setDefaultEscapeButton(101)
+
+    if playerInfo.accountName ~= "" and playerInfo.password ~= "" and playerInfo.charName ~= "" then
+        mainWindow:addButton(102, "Create")
+        mainWindow:setDefaultEnterButton(102)
+    end
+
 
     mainWindow:sendToPlayer(player)
     player:setStorageValue(playerStorageId, mainWindowId)
@@ -195,6 +208,7 @@ function createAccountAndPlayer(player, accountName, password, charName)
     db.query("INSERT INTO `players` (`id`, `name`, `group_id`, `account_id`, `level`, `vocation`, `health`, `healthmax`, `experience`, `lookbody`, `lookfeet`, `lookhead`, `looklegs`, `looktype`, `lookaddons`, `maglevel`, `mana`, `manamax`, `manaspent`, `soul`, `town_id`, `posx`, `posy`, `posz`, `conditions`, `cap`, `sex`, `lastlogin`, `lastip`, `save`, `skull`, `skulltime`, `lastlogout`, `blessings`, `onlinetime`, `deletion`, `balance`, `offlinetraining_time`, `offlinetraining_skill`, `stamina`, `skill_fist`, `skill_fist_tries`, `skill_club`, `skill_club_tries`, `skill_sword`, `skill_sword_tries`, `skill_axe`, `skill_axe_tries`, `skill_dist`, `skill_dist_tries`, `skill_shielding`, `skill_shielding_tries`, `skill_fishing`, `skill_fishing_tries`) VALUES ('" .. (maxPlayerId + 1) .. "', '" .. charName .. "', '1', '" .. (maxAccountId + 1) .. "', '1', '0', '150', '150', '0', '0', '0', '0', '0', '136', '0', '0', '0', '0', '0', '0', '1', '0', '0', '0', 0x0, '40000', '1', '0', '0', '1', '0', '0', '0', '0', '0', '0', '0', '43200', '-1', '2520', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0');")
     
     showCompleteWindow(player)
+    print("Created account with id " .. (maxAccountId + 1) .. " with player name " .. charName .. "!")
 end
 
 -- Complete windows
