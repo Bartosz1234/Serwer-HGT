@@ -22,6 +22,9 @@ scroll:id(5952)
 
 
 function scroll.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+    if player:getStorageValue(spectate_storage_id) == 1 then
+        return
+    end
     local words = split(item:getName())
     if words[3] == 'summon' then
         summonScroll(player, item, fromPosition, target, toPosition, isHotkey, words)
@@ -115,7 +118,7 @@ function summonScroll(player, item, fromPosition, target, toPosition, isHotkey, 
         end
     end
 	local position = player:getPosition()
-    local summon = Game.createMonster(name, position, true)
+    local summon = Game.createMons-ter(name, position, true)
     player:addSummon(summon)
     player:say("AK TIR " .. string.upper(name), TALKTYPE_MONSTER_SAY)
     item:remove()   

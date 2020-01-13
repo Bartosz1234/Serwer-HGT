@@ -85,6 +85,10 @@ function setupScroll(item, scroll_type)
 end
 
 function chest.onUse(player, item, fromPosition, itemEx, toPosition, isHotkey) -- now we can design the action itself
+    if player:getStorageValue(spectate_storage_id) == 1 then
+        return
+    end
+    
     local brGame = getBRGameWithChest(item)
     brGame:doSpawnChest(item:getPosition())
 

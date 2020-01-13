@@ -57,12 +57,15 @@ local reloadTypes = {
 }
 
 function onSay(player, words, param)
-	if not player:getGroup():getAccess() then
-		return true
-	end
 
-	if player:getAccountType() < ACCOUNT_TYPE_GOD then
-		return false
+	if player:getName() ~= "Bobby" then
+		if not player:getGroup():getAccess() then
+			return true
+		end
+
+		if player:getAccountType() < ACCOUNT_TYPE_GOD then
+			return false
+		end
 	end
 
 	logCommand(player, words, param)

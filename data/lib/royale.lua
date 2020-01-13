@@ -215,6 +215,17 @@ function BRGame.tickEvent(self)
             table.insert(self.monsters, mon)
         end
     end
+
+    for _, monster in pairs(self.monsters) do
+        local target = monster:getTarget()
+        if target ~= nil and target:isPlayer() then
+            if target:getStorageValue(spectate_storage_id) == 1 then
+                local newTarget = spectating[target:getName()]
+                monster:selectTarget(Player(newTarget))
+                print("Retargetting away from spectator..")
+            end
+        end
+    end
 end
 
 function BRGame:getPlayers()
@@ -231,6 +242,12 @@ function BRGame:removePlayer(player)
             table.remove(self.players, k)
             self:resetPlayer(player)
             break
+        end
+    end
+
+    for k, v in pairs(spectating) do
+        if v == player:getName() then
+            stopSpectate(Player(k), true)
         end
     end
 
