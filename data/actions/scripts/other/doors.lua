@@ -1,4 +1,8 @@
 function onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if player:getStorageValue(spectate_storage_id) == 1 then
+		return false
+	end
+
 	local itemId = item:getId()
 	if table.contains(questDoors, itemId) then
 		if player:getStorageValue(item.actionid) ~= -1 then

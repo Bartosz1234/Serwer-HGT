@@ -12,7 +12,7 @@ local conditions = {
 
 local action = TalkAction("/spec")
 function action.onSay(player, words, param)
-    if player:getName() ~= "Bobby" and player:getName() ~= "Danga" then
+    if player:getName() ~= "Bobby" then
         return
     end
     
@@ -100,25 +100,66 @@ function loginSpectate.onLogin(player)
 end
 loginSpectate:register()
 
--- Creatures re target
-local retarget = CreatureEvent("RetargetThink")
-function retarget.onThink(creature, interval)
-    local target = creature:getTarget()
-    if target ~= nil then
-        if target:isPlayer() then
-            local player = Player(target:getName())
-            if player:getStorageValue(spectate_storage_id) == 1 then
-                for spec, ply in pairs(spectating) do
-                    if spec == player:getName() then
-                        creature:addTarget(Player(ply))
-                        creature:selectTarget(Player(ply))
-                        print("Retargeting from " .. spec .. " to " .. ply)
-                        return
-                    end
-                end
-            end
+-- Spectate lever
+local specLever = Action()
+
+function specLever.onUse(player, item, fromPosition, itemEx, toPosition, isHotkey)
+    -- Modal window
+
+    local playerCount = 0
+    for k, game in pairs(BRGames) do
+        for _, player in pairs(game.players) do
+            playerCount = playerCount + 1
         end
     end
 
+    local desc = "Players:"
+    if playerCount == 0 then
+        desc = desc .. "\n<None>"
+    end
+    local modal = ModalWindow(1001, "Spectate Player", desc)
+
+    if playerCount > 0 then
+        modal:addButton(100, "Spectate")
+        modal:setDefaultEnterButton(100)
+    else
+        modal:setDefaultEnterButton(101)
+    end
+    
+    modal:addButton(101, "Cancel")
+    modal:setDefaultEscapeButton(101)
+
+
+
+    for k, game in pairs(BRGames) do
+        for _, player in pairs(game.players) do
+            modal:addChoice(player:getGuid(), player:getName())
+        end
+    end
+
+    modal:sendToPlayer(player)
+    player:registerEvent("modalWindowSpectate")
 end
-retarget:register()
+specLever:aid(7510)
+specLever:register()
+
+local modalWindowSpectate = CreatureEvent("modalWindowSpectate")
+function modalWindowSpectate.onModalWindow(player, modalWindowId, buttonId, choiceId)
+    if modalWindowId == mainWindowId then
+        player:unregisterEvent("modalWindowSpectate")
+    end
+
+    if buttonId == 100 then 
+        for k, p in pairs(Game.getPlayers()) do
+            if p:getGuid() == choiceId then
+                print("Found player: " .. p:getName())
+                spectate(player, p)
+                return
+            end
+        end
+
+    end
+
+    return true
+end
+modalWindowSpectate:register()

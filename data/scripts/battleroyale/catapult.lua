@@ -7,6 +7,9 @@ local start_pos = Position(1020, 1009, 7)
 local end_pos = Position(1020, 1020, 7)
 
 function lever.onUse(player, item, fromPosition, itemEx, toPosition, isHotkey)
+    if player:getStorageValue(spectate_storage_id) == 1 then
+        return false
+    end
     if item:getId() == left_lever then
         shoot()
         item:transform(right_lever)
