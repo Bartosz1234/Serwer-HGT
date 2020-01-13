@@ -12,6 +12,11 @@ endPos = Position(1065, 1073, 7)
 
 counter_ids = {1617, 1618, 1620, 1621}
 
+lever_positions = {
+    Position(1037, 978, 7),
+    Position(977, 1034, 7),
+}
+
 -- Splits a string with spaces
 function split(string)
     local output = {}
@@ -305,5 +310,19 @@ function sendText(message, position, effect)
         if effect ~= nil and effect > 0 then
             position:sendMagicEffect(effect)
         end
+    end
+end
+
+function resetLevers()
+    for _, pos in pairs(lever_positions) do
+        resetLever(pos)
+    end
+end
+
+function resetLever(position)
+    local item = Tile(position):getItemById(1946)
+
+    if item ~= nil then
+        item:transform(1945)
     end
 end
