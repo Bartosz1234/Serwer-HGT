@@ -52,6 +52,9 @@ function damageTile(position)
         local creatures = tile:getCreatures()
         if creatures ~= nil then
             for k, v in pairs(creatures) do
+                if v:isPlayer() and v:getStorageValue(spectate_storage_id) == 1 then
+                    return
+                end
                 v:addHealth(-10000)
             end
         end

@@ -20,7 +20,7 @@ function action.onSay(player, words, param)
         spectate(player, Player(param))
         mprint(player, "Spectating " .. param)
     else
-        mprint(player, "Could not find player " .. param)
+        showSpectateWindow(player)
     end
 end
 
@@ -104,8 +104,13 @@ loginSpectate:register()
 local specLever = Action()
 
 function specLever.onUse(player, item, fromPosition, itemEx, toPosition, isHotkey)
-    -- Modal window
+    showSpectateWindow(player)
+end
+specLever:aid(7510)
+specLever:register()
 
+function showSpectateWindow(player)
+    -- Modal window
     local playerCount = 0
     for k, game in pairs(BRGames) do
         for _, player in pairs(game.players) do
@@ -140,8 +145,6 @@ function specLever.onUse(player, item, fromPosition, itemEx, toPosition, isHotke
     modal:sendToPlayer(player)
     player:registerEvent("modalWindowSpectate")
 end
-specLever:aid(7510)
-specLever:register()
 
 local modalWindowSpectate = CreatureEvent("modalWindowSpectate")
 function modalWindowSpectate.onModalWindow(player, modalWindowId, buttonId, choiceId)
