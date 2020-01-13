@@ -28,10 +28,26 @@ function death.onPrepareDeath(creature, killer)
         -- Gotta manually create a corpse and drop everything they had
         createCorpse(creature, killer)
         brGame:removePlayer(creature)
+        broadcastDeath(creature, killer)
         return false
     end
 end
 death:register()
+
+function broadcastDeath(creature, killer)
+    if killer ~= nil then
+        if killer:isMonster() then
+            broadcastMessage(creature:getName() .. " has been killed by a " .. killer:getName() .. "!", 31)
+            broadcastMessage(creature:getName() .. " has been killed by a " .. killer:getName() .. "!", 36)
+        else
+            broadcastMessage(creature:getName() .. " has been killed by " .. killer:getName() .. "!", 31)
+            broadcastMessage(creature:getName() .. " has been killed by " .. killer:getName() .. "!", 36)
+        end
+    else
+        broadcastMessage(creature:getName() .. " has been killed!", 31)
+        broadcastMessage(creature:getName() .. " has been killed!", 36)
+    end
+end
 
 local login = CreatureEvent("RegisterPlayerKilledInBRGame")
 function login.onLogin(player)

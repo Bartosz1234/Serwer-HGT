@@ -286,3 +286,23 @@ function setupSpawnInventory(player)
     player:addItem(2293, 1)
     player:addItem(2278, 1)
 end
+
+function sendText(message, position)
+    local players = Game.getPlayers();
+
+    if players ~= nil and #players >= 1 then
+        players[1]:say(message, TALKTYPE_MONSTER_SAY, false, 0, position)
+    end
+end
+
+function sendText(message, position, effect)
+    local players = Game.getPlayers();
+
+    if players ~= nil and #players >= 1 then
+        players[1]:say(message, TALKTYPE_MONSTER_SAY, false, 0, position)
+
+        if effect ~= nil and effect > 0 then
+            position:sendMagicEffect(effect)
+        end
+    end
+end
