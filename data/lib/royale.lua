@@ -95,7 +95,7 @@ function BRGame:setupPlayers()
     --TODO: Make it so its only players in a certain area
     -- Move connected players to the spawn points
     for i = 1, #players do
-        if players[i]:getName() ~= "Account Manager" and not players[i]:getGroup():getAccess() and players[i]:getStorageValue(br_game_entrance_storage) == 1 then
+        if players[i]:getName() ~= "Account Manager" and not players[i]:getGroup():getAccess() then
             setupPlayer(players[i], i)
             self:addPlayer(players[i])
         end
