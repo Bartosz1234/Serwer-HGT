@@ -246,6 +246,7 @@ function BRGame:removePlayer(player)
     end
     if #self.players == 1 then
         for k, v in pairs(self.players) do
+            self:playerWin(v)
             self:stopGame()
             for i = 1, 5 do
                 addEvent(sendText, (i * 200), v:getName() .. " won the battle royale!", Position(1090, 1088, 7), 15)
@@ -268,9 +269,6 @@ function BRGame:playerWin(player)
         addEvent(winnerMagicEffectRunner, i * 500, player:getPosition())
     end
     self:resetPlayerNoTeleport(player)
-
-    player:setStorageValue(storage_battle_token, player:getStorageValue(storage_battle_token) + 5)
-    sendBroadcastMessage(player, "You won 5 battle tokens for winning the battle royale!")
 end
 
 function winnerMagicEffectRunner(position)

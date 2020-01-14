@@ -326,8 +326,3 @@ function resetLever(position)
         item:transform(1945)
     end
 end
-
-function sendBroadcastMessage(player, message)
-    player:sendTextMessage(MESSAGE_LOOT, message)
-    player:sendTextMessage(MESSAGE_STATUS_CONSOLE_ORANGE, message)
-end
