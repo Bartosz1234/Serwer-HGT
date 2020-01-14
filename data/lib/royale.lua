@@ -245,6 +245,13 @@ function BRGame:removePlayer(player)
             break
         end
     end
+
+    for k, v in pairs(spectating) do
+        if v == player:getName() then
+            stopSpectate(Player(k), true)
+        end
+    end
+
     if #self.players == 1 then
         for k, v in pairs(self.players) do
             self:playerWin(v)
@@ -287,14 +294,6 @@ function BRGame:resetPlayer(player)
         v:remove()
     end
 
-    -- Remove spectators
-    for k, v in pairs(spectating) do
-        print(k .. " is spectating " .. v)
-        if v == player:getName() then
-            stopSpectate(Player(k), true)
-        end
-    end
-
     player:teleportTo(player:getTown():getTemplePosition())
     player:getPosition():sendMagicEffect(50)
     player:changeSpeed(-1 * player:getStorageValue(HASTE_STORAGE))
@@ -310,13 +309,6 @@ function BRGame:resetPlayerNoTeleport(player)
         v:remove()
     end
 
-    -- Remove spectators
-    for k, v in pairs(spectating) do
-        print(k .. " is spectating " .. v)
-        if v == player:getName() then
-            stopSpectate(Player(k), true)
-        end
-    end
     player:getPosition():sendMagicEffect(50)
     player:addHealth(player:getMaxHealth() - player:getHealth())
     player:addMana(player:getMaxMana() - player:getMana())

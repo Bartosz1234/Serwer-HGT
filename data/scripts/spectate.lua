@@ -51,22 +51,10 @@ function spectate(spectator, player)
     addEvent(moveToPlayer, 100, spectator:getName())
 end
 
-function resetSpectators()
-    for k, v in pairs(spectating) do
-        if k:getStorageValue(spectate_storage_id) == 1 then
-            stopSpectate(Player(k), true)
-        end
-    end
-end
-
 function stopSpectate(spectator, changeSpeed)
-    if spectator:getStorageValue(spectate_storage_id) == 0 then
-        return
-    end
     spectator:setStorageValue(spectate_storage_id, 0)
     spectator:teleportTo(spectator:getTown():getTemplePosition())
     spectator:setGhostMode(false)
-    spectating[spectator:getName()] = nil
 
     if changeSpeed then
         spectator:changeSpeed(-speed_delta)
