@@ -27,8 +27,6 @@ function action.onSay(player, words, param)
     mprint(player, "Starting Battle Royale game with ID " .. param)
     local brGame = BRGame:create(param)
     brGame:startGame(brGame)
-
-    sendText("Goodluck, challengers!", Position(1011, 1026, 7), 12)
 end
 
 action:separator(" ")

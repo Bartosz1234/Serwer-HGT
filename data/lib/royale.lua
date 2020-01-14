@@ -119,7 +119,6 @@ function BRGame:startGame(gameInstance)
     self.running = 1
     addEvent(gameInstance.doTick, 1000, self)
     addEvent(gameInstance.doCircleTick, 1000, self)
-    addEvent(gameInstance.doTextTick, 1000, self, 0)
     cleanMap()
 
     for k, v in pairs(self.players) do
@@ -130,6 +129,7 @@ function BRGame:startGame(gameInstance)
 
     self:setupChests()
 end
+
 
 function BRGame:stopGame()
     self.running = 0
@@ -164,38 +164,11 @@ function BRGame:getPlayersString()
 end
 
 function BRGame.doTick(self)
+    
     if self.running == 1 then
         self.tick = self.tick + 1
         self:tickEvent(self)
         addEvent(self.doTick, 1000, self)
-    end
-end
-
-function BRGame.doTextTick(self, tickCount)
-    if self.running == 0 then
-        return
-    end
-
-    if tickCount >= 2 then
-        tickCount = 0
-    end
-
-    local players = self.players
-    local textPos = Position(1090, 1088, 7)
-    local brTextPos = Position(1011, 1026, 7)
-    if tickCount == 0 then
-        sendText(#players .. " players remaining:", textPos, 14)
-        sendText(#players .. " players remaining:", brTextPos, 14)
-        for i = 1, #players do
-            addEvent(sendText, 300 + (200 * i), "   " .. players[i]:getName(), textPos)
-            addEvent(sendText, 300 + (200 * i), "   " .. players[i]:getName(), brTextPos)
-        end
-    
-        addEvent(self.doTextTick, 2300 + (200 * #players), self, tickCount + 1)
-    elseif tickCount == 1 then
-        sendText("Circle Radius: " .. self:getCircleRadius(), textPos, 14)
-        sendText("Circle Radius: " .. self:getCircleRadius(), brTextPos, 14)
-        addEvent(self.doTextTick, 2000, self, tickCount + 1)
     end
 end
 
@@ -238,9 +211,7 @@ function BRGame:removePlayer(player)
         for k, v in pairs(self.players) do
             self:playerWin(v)
             self:stopGame()
-            for i = 1, 5 do
-                addEvent(sendText, (i * 200), v:getName() .. " won the battle royale!", Position(1090, 1088, 7), 15)
-            end
+            mprint(v, "You win the Battle Royale!")
             BRGames[self.gameId] = nil
             break
         end
