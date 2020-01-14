@@ -165,9 +165,7 @@ end
 
 local modalWindowSpectate = CreatureEvent("modalWindowSpectate")
 function modalWindowSpectate.onModalWindow(player, modalWindowId, buttonId, choiceId)
-    if modalWindowId == mainWindowId then
-        player:unregisterEvent("modalWindowSpectate")
-    end
+    player:unregisterEvent("modalWindowSpectate")
 
     if buttonId == 100 then 
         for k, p in pairs(Game.getPlayers()) do

@@ -53,7 +53,6 @@ local outfits = {
     {873, "Philosopher", 25},
     {884, "Arena Champion", 25},
     {899, "Lupine Warden", 25},
-    {75, "Gamemaster", 500},
 }
 
 function showAddonWindow(player)

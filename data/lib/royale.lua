@@ -3,7 +3,7 @@ BRGame.__index = BRGame
 BRGames = {} -- Global list of games currently running
 
 -- Tick rate things
-local monster_tick = 13
+local monster_tick = 1
 local circle_tick_rate = 2
 
 local center_positions = {
@@ -54,11 +54,24 @@ function BRGame:create(gameId)
         monsters = {},
         chests = {},
         center = Position(1011, 1026, 7), -- Set in startGame()
-        radius = 200
+        radius = 50
     }
     setmetatable(instance, BRGame)
     table.insert(BRGames, gameId, instance)
     return instance
+end
+
+function BRGame:print()
+    print("**Battle Royale**")
+    print("\tID: " .. self.gameId)
+    print("\tPlayers: " .. #self.players)
+    print("\tTick: " .. self.tick)
+    print("\tRunning: " .. self.running)
+    print("\tMonsters: " .. #self.monsters)
+    print("\tChests: " .. #self.chests)
+    print("\tCenter: " .. posstr(self.center))
+    print("\tRadius: " .. self.radius)
+    print("\tCurrent Radius: " .. self:getCircleRadius())
 end
 
 function setupPlayer(player, index)
@@ -184,8 +197,8 @@ function BRGame.doTextTick(self, tickCount)
     local textPos = Position(1090, 1088, 7)
     local brTextPos = Position(1011, 1026, 7)
     if tickCount == 0 then
-        sendText(#players .. " players remaining:", textPos, 14)
-        sendText(#players .. " players remaining:", brTextPos, 14)
+        sendText(#players .. " player(s) remaining:", textPos, 14)
+        sendText(#players .. " player(s) remaining:", brTextPos, 14)
         for i = 1, #players do
             addEvent(sendText, 300 + (200 * i), "   " .. players[i]:getName(), textPos)
             addEvent(sendText, 300 + (200 * i), "   " .. players[i]:getName(), brTextPos)
@@ -400,6 +413,7 @@ function BRGame:renderCircle()
         return
     end
     print("circle radius: " .. self:getCircleRadius())
+    self:print()
       
     for x = startPos.x, endPos.x do
         for y = startPos.y, endPos.y do
