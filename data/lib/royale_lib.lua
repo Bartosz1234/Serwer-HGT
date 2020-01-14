@@ -302,7 +302,7 @@ function sendText(message, position)
 end
 
 function sendText(message, position, effect)
-    local players = Game.getPlayers();
+    local players = Game.getPlayers()
 
     if players ~= nil and #players >= 1 then
         players[1]:say(message, TALKTYPE_MONSTER_SAY, false, 0, position)
