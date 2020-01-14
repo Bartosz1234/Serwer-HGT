@@ -2026,14 +2026,6 @@ void Game::playerUseItemEx(uint32_t playerId, const Position& fromPos, uint8_t f
 		return;
 	}
 
-	// spectate.lua
-	int32_t spectating;
-	player->getStorageValue(3002, spectating);
-	if (spectating == 1){
-		player->sendCancelMessage(RETURNVALUE_CANNOTUSETHISOBJECT);
-		return;
-	}
-
 	Position walkToPos = fromPos;
 	ReturnValue ret = g_actions->canUse(player, fromPos);
 	if (ret == RETURNVALUE_NOERROR) {
@@ -2118,14 +2110,6 @@ void Game::playerUseItem(uint32_t playerId, const Position& pos, uint8_t stackPo
 		return;
 	}
 
-	// spectate.lua
-	int32_t spectating;
-	player->getStorageValue(3002, spectating);
-	if (spectating == 1){
-		player->sendCancelMessage(RETURNVALUE_CANNOTUSETHISOBJECT);
-		return;
-	}
-
 	ReturnValue ret = g_actions->canUse(player, pos);
 	if (ret != RETURNVALUE_NOERROR) {
 		if (ret == RETURNVALUE_TOOFARAWAY) {
@@ -2193,14 +2177,6 @@ void Game::playerUseWithCreature(uint32_t playerId, const Position& fromPos, uin
 
 	Item* item = thing->getItem();
 	if (!item || !item->isUseable() || item->getClientID() != spriteId) {
-		player->sendCancelMessage(RETURNVALUE_CANNOTUSETHISOBJECT);
-		return;
-	}
-
-	// spectate.lua
-	int32_t spectating;
-	player->getStorageValue(3002, spectating);
-	if (spectating == 1){
 		player->sendCancelMessage(RETURNVALUE_CANNOTUSETHISOBJECT);
 		return;
 	}
