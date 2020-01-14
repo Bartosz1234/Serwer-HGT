@@ -86,10 +86,6 @@ function Player:onLookInShop(itemType, count)
 end
 
 function Player:onMoveItem(item, count, fromPosition, toPosition, fromCylinder, toCylinder)
-	if self:getStorageValue(spectate_storage_id) == 1 then
-		return false
-	end
-
 	if toPosition.x ~= CONTAINER_POSITION then
 		return true
 	end
@@ -194,9 +190,6 @@ function Player:onReportBug(message, position, category)
 end
 
 function Player:onTurn(direction)
-	if self:getName() == "Account Manager" then
-		return false
-	end
 	return true
 end
 
