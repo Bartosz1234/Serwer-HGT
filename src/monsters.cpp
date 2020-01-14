@@ -824,6 +824,7 @@ MonsterType* Monsters::loadMonster(const std::string& file, const std::string& m
 			mType->info.creatureMoveEvent = scriptInterface->getEvent("onCreatureMove");
 			mType->info.creatureSayEvent = scriptInterface->getEvent("onCreatureSay");
 			mType->info.thinkEvent = scriptInterface->getEvent("onThink");
+			mType->info.targetEvent = scriptInterface->getEvent("onSelectTarget");
 		} else {
 			std::cout << "[Warning - Monsters::loadMonster] Can not load script: " << script << std::endl;
 			std::cout << scriptInterface->getLastLuaError() << std::endl;
@@ -1253,6 +1254,8 @@ bool MonsterType::loadCallback(LuaScriptInterface* scriptInterface)
 		info.creatureMoveEvent = id;
 	} else if (info.eventType == MONSTERS_EVENT_SAY) {
 		info.creatureSayEvent = id;
+	} else if (info.eventType == MONSTERS_EVENT_TARGET) {
+		info.targetEvent = id;
 	}
 	return true;
 }

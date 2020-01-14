@@ -633,11 +633,43 @@ bool Monster::selectTarget(Creature* creature)
 	}
 
 	if (isHostile() || isSummon()) {
-		if (setAttackedCreature(creature) && !isSummon()) {
-			g_dispatcher.addTask(createTask(std::bind(&Game::checkCreatureAttack, &g_game, getID())));
+		if (executeOnSelectTarget(creature) == 1) {
+			if (setAttackedCreature(creature) && !isSummon()) {
+				g_dispatcher.addTask(createTask(std::bind(&Game::checkCreatureAttack, &g_game, getID())));
+			}
 		}
+		else
+			return false;
 	}
 	return setFollowCreature(creature);
+}
+
+bool Monster::executeOnSelectTarget(Creature* creature) {
+
+	// onSelectTarget(self, target)
+	if (mType->info.targetEvent != -1) {
+		LuaScriptInterface* scriptInterface = mType->info.scriptInterface;
+
+		if (!scriptInterface->reserveScriptEnv()) {
+			std::cout << "[Error - Monster::onSelectTarget] Call stack overflow" << std::endl;
+			return true;
+		}
+
+		ScriptEnvironment* env = scriptInterface->getScriptEnv();
+		env->setScriptId(mType->info.targetEvent, scriptInterface);
+
+		lua_State* L = scriptInterface->getLuaState();
+		scriptInterface->pushFunction(mType->info.targetEvent);
+
+		LuaScriptInterface::pushUserdata<Monster>(L, this);
+		LuaScriptInterface::setMetatable(L, -1, "Monster");
+
+		LuaScriptInterface::pushUserdata(L, creature);
+		LuaScriptInterface::setCreatureMetatable(L, -1, creature);
+
+		return (scriptInterface->callFunction(2));
+	}
+	return true;
 }
 
 void Monster::setIdle(bool idle)

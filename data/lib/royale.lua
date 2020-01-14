@@ -3,7 +3,7 @@ BRGame.__index = BRGame
 BRGames = {} -- Global list of games currently running
 
 -- Tick rate things
-local monster_tick = 1
+local monster_tick = 13
 local circle_tick_rate = 2
 
 local center_positions = {
@@ -54,7 +54,7 @@ function BRGame:create(gameId)
         monsters = {},
         chests = {},
         center = Position(1011, 1026, 7), -- Set in startGame()
-        radius = 50
+        radius = 200
     }
     setmetatable(instance, BRGame)
     table.insert(BRGames, gameId, instance)
@@ -225,20 +225,12 @@ function BRGame.tickEvent(self)
     for i = 1, #self.players do
         if self.tick % monster_tick == 0 then
             local mon = spawnRandomMonsterNearPlayer(self.players[i])
+            mon:registerEvent("MonsterRetargetEvent")
             table.insert(self.monsters, mon)
         end
     end
 
-    for _, monster in pairs(self.monsters) do
-        local target = monster:getTarget()
-        if target ~= nil and target:isPlayer() then
-            if target:getStorageValue(spectate_storage_id) == 1 then
-                local newTarget = spectating[target:getName()]
-                monster:selectTarget(Player(newTarget))
-                print("Retargetting away from spectator..")
-            end
-        end
-    end
+
 end
 
 function BRGame:getPlayers()
@@ -413,7 +405,6 @@ function BRGame:renderCircle()
         return
     end
     print("circle radius: " .. self:getCircleRadius())
-    self:print()
       
     for x = startPos.x, endPos.x do
         for y = startPos.y, endPos.y do

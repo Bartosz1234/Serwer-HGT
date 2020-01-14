@@ -622,6 +622,7 @@ enum MonstersEvent_t : uint8_t {
 	MONSTERS_EVENT_DISAPPEAR = 3,
 	MONSTERS_EVENT_MOVE = 4,
 	MONSTERS_EVENT_SAY = 5,
+	MONSTERS_EVENT_TARGET = 6,
 };
 
 #endif
