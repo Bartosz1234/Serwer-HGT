@@ -98,7 +98,6 @@ function BRGame:setupPlayers()
         if players[i]:getName() ~= "Account Manager" and not players[i]:getGroup():getAccess() and players[i]:getStorageValue(br_game_entrance_storage) == 1 then
             setupPlayer(players[i], i)
             self:addPlayer(players[i])
-            doSendMagicEffect(players[i]:getPosition(), 50)
         end
     end
 
@@ -107,6 +106,7 @@ function BRGame:setupPlayers()
         if i > #spawnpoints then
             break
         end
+        doSendMagicEffect(spawnpoints[i], 50)
     end
 end
 
@@ -128,6 +128,7 @@ function BRGame:startGame(gameInstance)
         v:addMana(v:getMaxMana() - v:getMana())
         removeAllConditions(v)
     end
+
     self:setupChests()
 end
 
