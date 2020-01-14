@@ -7,3 +7,8 @@
 		<parameter key="shop_buyable" value="mana potion,7620,100;strong mana potion,7589,100;great mana potion,7590,100;sudden death rune,2268,100;magic wall rune,2293,100" />
 	</parameters>
 </npc>
+
+<npc name="Gary" script=".lua" walkinterval="2000" floorchange="0">
+	<health now="100" max="100" />
+	<look type="139" head="20" body="39" legs="45" feet="7" addons="0" />
+</npc>

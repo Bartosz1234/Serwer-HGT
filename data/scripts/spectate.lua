@@ -118,6 +118,12 @@ local specLever = Action()
 
 function specLever.onUse(player, item, fromPosition, itemEx, toPosition, isHotkey)
     showSpectateWindow(player)
+
+    if item:getId() == 1945 then
+        item:transform(1946)
+    elseif item:getId() == 1946 then
+        item:transform(1945)
+    end
 end
 specLever:aid(7510)
 specLever:register()

@@ -42,6 +42,10 @@ function broadcastDeath(creature, killer)
         else
             broadcastMessage(creature:getName() .. " has been killed by " .. killer:getName() .. "!", 31)
             broadcastMessage(creature:getName() .. " has been killed by " .. killer:getName() .. "!", 36)
+
+            local playerKiller = Player(killer:getName())
+            playerKiller:setStorageValue(storage_battle_token, playerKiller:getStorageValue(storage_battle_token) + 1)
+            sendBroadcastMessage(playerKiller, "You earned 1 battle token for killing " .. creature:getName() .. "!")
         end
     else
         broadcastMessage(creature:getName() .. " has been killed!", 31)
