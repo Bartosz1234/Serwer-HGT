@@ -203,7 +203,7 @@ function spawnMonsterNearPlayer(monsterName, player)
 
         local position = Position(player:getPosition().x + offset.x, player:getPosition().y + offset.y, player:getPosition().z)
         local monster = Game.createMonster(monsterName, position, true)
-        
+
         tries = tries + 1
         if monster ~= nil then
             position:sendMagicEffect(11)
