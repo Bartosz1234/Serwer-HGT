@@ -112,7 +112,6 @@ end
 
 function BRGame:startGame(gameInstance)
     self:setupPlayers()
-    resetLevers()
 
     self.center = center_positions[math.random(1, #center_positions)]
     print ("Starting game with ID " .. self.gameId .. " at center position (" .. self.center.x ..", " .. self.center.y .. ", " .. self.center.z .. ")")

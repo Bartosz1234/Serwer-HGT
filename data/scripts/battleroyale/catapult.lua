@@ -58,5 +58,10 @@ function damageTile(position)
     end
 end
 
+function resetLever(position)
+    local item = Tile(position):getItemById(right_lever)
+    item:transform(1945)
+end
+
 lever:aid(7504)
 lever:register()
