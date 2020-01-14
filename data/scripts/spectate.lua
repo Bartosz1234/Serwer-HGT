@@ -108,6 +108,7 @@ function loginSpectate.onLogin(player)
     if player:getStorageValue(spectate_storage_id) == 1 then
         stopSpectate(player, false)
     end
+    player:setStorageValue(spectate_storage_id, 0)
     return true
 end
 loginSpectate:register()
@@ -145,8 +146,6 @@ function showSpectateWindow(player)
     
     modal:addButton(101, "Cancel")
     modal:setDefaultEscapeButton(101)
-
-
 
     for k, game in pairs(BRGames) do
         for _, player in pairs(game.players) do

@@ -1,7 +1,7 @@
 local starter = GlobalEvent()
 starter:interval(1000)
 local timer_running = false
-br_game_entrance_storage = 3002
+br_game_entrance_storage = 3003
 
 function starter.onThink(interval)
     local gameRunning = false
