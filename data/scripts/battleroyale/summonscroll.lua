@@ -117,7 +117,7 @@ function summonScroll(player, item, fromPosition, target, toPosition, isHotkey, 
         end
     end
 	local position = player:getPosition()
-    local summon = Game.createMons-ter(name, position, true)
+    local summon = Game.createMonster(name, position, true)
     player:addSummon(summon)
     player:say("AK TIR " .. string.upper(name), TALKTYPE_MONSTER_SAY)
     item:remove()   
