@@ -54,7 +54,7 @@ function BRGame:create(gameId)
         monsters = {},
         chests = {},
         center = Position(1011, 1026, 7), -- Set in startGame()
-        radius = 200
+        radius = 300
     }
     setmetatable(instance, BRGame)
     table.insert(BRGames, gameId, instance)
@@ -225,8 +225,10 @@ function BRGame.tickEvent(self)
     for i = 1, #self.players do
         if self.tick % monster_tick == 0 then
             local mon = spawnRandomMonsterNearPlayer(self.players[i])
-            mon:registerEvent("MonsterRetargetEvent")
-            table.insert(self.monsters, mon)
+            if mon ~= nil then
+                mon:registerEvent("MonsterRetargetEvent")
+                table.insert(self.monsters, mon)
+            end
         end
     end
 
