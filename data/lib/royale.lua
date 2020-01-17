@@ -223,16 +223,14 @@ end
 
 function BRGame.tickEvent(self)
     for i = 1, #self.players do
-        if self.tick % monster_tick == 0 then
-            local mon = spawnRandomMonsterNearPlayer(self.players[i])
-            if mon ~= nil then
-                mon:registerEvent("MonsterRetargetEvent")
-                table.insert(self.monsters, mon)
+        local mon = spawnRandomMonsterNearPlayer(self.players[i], self.tick)
+        if mon ~= nil then
+            for _, m in pairs(mon) do
+                m:registerEvent("MonsterRetargetEvent")
+                table.insert(self.monsters, m)
             end
         end
     end
-
-
 end
 
 function BRGame:getPlayers()

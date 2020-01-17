@@ -1,11 +1,12 @@
 br_monster_table = {
-    {40, 50, "Dragon", 5},
-    {50, 60, "Dragon Lord", 10},
-    {60, 70, "Hydra", 20},
-    {50, 60, "Giant Spider", 7},
-    {70, 80, "Serpent Spawn", 25},
-    {80, 90, "Behemoth", 35},
-    {90, 999, "Demon", 50},
+    {40, 50, "Crypt Shambler", 5, 7},
+    {40, 50, "Dragon", 5, 13},
+    {50, 60, "Dragon Lord", 10, 13},
+    {60, 70, "Hydra", 20, 13},
+    {50, 60, "Giant Spider", 7, 13},
+    {70, 80, "Serpent Spawn", 25, 13},
+    {80, 90, "Behemoth", 35, 13},
+    {90, 999, "Demon", 50, 13},
 }
 startPos = Position(953, 948, 4)
 endPos = Position(1065, 1073, 7)
@@ -168,16 +169,22 @@ function destroyAllMonsters()
     end
 end
 
-function spawnRandomMonsterNearPlayer(player, monstersTableToInsert)
+function spawnRandomMonsterNearPlayer(player, tick)
     local monsters = {}
     for i = 1, #br_monster_table do
         if player:getLevel() >= br_monster_table[i][1] and player:getLevel() <= br_monster_table[i][2] then
-            table.insert(monsters, br_monster_table[i][3])
+            if tick % br_monster_table[i][5] == 0 then
+                table.insert(monsters, br_monster_table[i][3])
+            end
         end
     end
 
-    local val = math.random(1, #monsters)
-    return spawnMonsterNearPlayer(monsters[val], player)
+    local ret = {}
+    for i = 1, #monsters do
+        table.insert(ret, spawnMonsterNearPlayer(monsters[i], player))
+    end
+
+    return ret
 end
 
 function spawnMonsterNearPlayer(monsterName, player)
