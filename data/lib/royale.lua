@@ -87,6 +87,12 @@ end
 
 function setupEquipment(player)
     player:addItem(1988, true, CONST_SLOT_BACKPACK, 0)
+    player:addItem(2323, true, CONST_SLOT_HEAD, 0)
+    player:addItem(8871, true, CONST_SLOT_ARMOR, 0)
+    player:addItem(7730, true, CONST_SLOT_LEGS, 0)
+    player:addItem(2183, true, CONST_SLOT_LEFT, 0)
+    player:addItem(2520, true, CONST_SLOT_RIGHT, 0)
+    player:addItem(2643, true, CONST_SLOT_FEET, 0)
 end
 
 function setupSkills(player)
@@ -226,6 +232,7 @@ function BRGame.tickEvent(self)
         local mon = spawnRandomMonsterNearPlayer(self.players[i], self.tick)
         if mon ~= nil then
             for _, m in pairs(mon) do
+                print("Spawning: " .. m:getName())
                 m:registerEvent("MonsterRetargetEvent")
                 table.insert(self.monsters, m)
             end
@@ -408,7 +415,7 @@ function BRGame:renderCircle()
       
     for x = startPos.x, endPos.x do
         for y = startPos.y, endPos.y do
-            for z = 4, 8 do
+            for z = 4, 7 do
                 local pos = Position(x, y, z)
                 addEvent(self.circleTick, z * 300, self, pos)
             end

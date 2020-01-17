@@ -4,7 +4,7 @@
 	<look type="139" head="20" body="39" legs="45" feet="7" addons="0" />
 	<parameters>
 		<parameter key="module_shop" value="1" />
-		<parameter key="shop_buyable" value="mana potion,7620,100;strong mana potion,7589,100;great mana potion,7590,100;sudden death rune,2268,100;magic wall rune,2293,100" />
+		<parameter key="shop_buyable" value="mana potion,7620,100;strong mana potion,7589,100;great mana potion,7590,100;sudden death rune,2268,100;magic wall rune,2293,100;avalanche rune,2274,75" />
 	</parameters>
 </npc>
 

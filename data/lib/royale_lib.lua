@@ -1,15 +1,17 @@
 br_monster_table = {
-    {40, 50, "Crypt Shambler", 5, 7},
-    {40, 50, "Dragon", 5, 13},
-    {50, 60, "Dragon Lord", 10, 13},
-    {60, 70, "Hydra", 20, 13},
-    {50, 60, "Giant Spider", 7, 13},
-    {70, 80, "Serpent Spawn", 25, 13},
+    {46, 55, "Orc Berserker", 5, 5},
+    {46, 55, "Crypt Shambler", 2, 7},
+    {65, 999, "Fire Elemental", 5, 7},
+    {40, 55, "Dragon", 5, 13},
+    {55, 65, "Dragon Lord", 10, 13},
+    {65, 75, "Hydra", 20, 13},
+    {55, 60, "Giant Spider", 7, 13},
+    {75, 80, "Serpent Spawn", 25, 13},
     {80, 90, "Behemoth", 35, 13},
     {90, 999, "Demon", 50, 13},
 }
-startPos = Position(953, 948, 4)
-endPos = Position(1065, 1073, 7)
+startPos = Position(940, 920, 1)
+endPos = Position(1065, 1073, 15)
 
 counter_ids = {1617, 1618, 1620, 1621}
 
@@ -172,7 +174,7 @@ end
 function spawnRandomMonsterNearPlayer(player, tick)
     local monsters = {}
     for i = 1, #br_monster_table do
-        if player:getLevel() >= br_monster_table[i][1] and player:getLevel() <= br_monster_table[i][2] then
+        if player:getLevel() >= br_monster_table[i][1] and player:getLevel() < br_monster_table[i][2] then
             if tick % br_monster_table[i][5] == 0 then
                 table.insert(monsters, br_monster_table[i][3])
             end
@@ -181,7 +183,10 @@ function spawnRandomMonsterNearPlayer(player, tick)
 
     local ret = {}
     for i = 1, #monsters do
-        table.insert(ret, spawnMonsterNearPlayer(monsters[i], player))
+        local mon = spawnMonsterNearPlayer(monsters[i], player)
+        if mon ~= nil then
+            table.insert(ret, mon)
+        end
     end
 
     return ret
@@ -298,6 +303,7 @@ function setupSpawnInventory(player)
     player:addItem(2268, 1)
     player:addItem(2293, 1)
     player:addItem(2278, 1)
+    player:addItem(2274, 1)
 end
 
 function sendText(message, position)

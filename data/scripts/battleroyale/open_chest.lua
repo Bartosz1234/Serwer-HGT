@@ -5,15 +5,16 @@ local SCROLL_TYPE_HEALTH = 4
 local SCROLL_ID = 5952
 
 local loot_table = { -- {random rolls below this number, Item ID, Item count}
-    {25, 7620, 20}, -- Mana Potion
+    {17, 7620, 20}, -- Mana Potion
+    {25, 2274, 20}, -- Avalanche Rune
     {30, SCROLL_ID, SCROLL_TYPE_HEALTH}, -- Scroll of health
     {50, 2268, 20}, -- SD
-    {60, SCROLL_ID, SCROLL_TYPE_SDSCROLL}, -- Scroll of Haste
+    {60, SCROLL_ID, SCROLL_TYPE_SDSCROLL}, -- Scroll of SD Damage
     {70, 2293, 15}, -- MWALL
     {75, 2278, 5},  -- Paralyze
     {80, 2352, 1},  -- Crystal Arrow
     {90, SCROLL_ID, SCROLL_TYPE_EXPERIENCE}, -- Scroll of Experience
-    {100, SCROLL_ID, SCROLL_TYPE_HASTE} -- Scrol of Haste
+    {100, SCROLL_ID, SCROLL_TYPE_HASTE} -- Scro;l of Haste
 }
 
 local scroll_table = {
