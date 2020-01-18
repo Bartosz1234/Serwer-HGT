@@ -21,7 +21,7 @@ local textPos = Position(1090, 1088, 7)
 function startGameTimer(seconds)
     local playCount = 0
     for _, player in pairs(Game.getPlayers()) do
-        if player:getStorageValue(br_game_entrance_storage) == 1 and not player:getGroup():getAccess() then
+        if player:getStorageValue(br_game_entrance_storage) == 1 and not player:getGroup():getAccess() and player:getName() ~= "Account Manager" then
             playCount = playCount + 1
         end
     end

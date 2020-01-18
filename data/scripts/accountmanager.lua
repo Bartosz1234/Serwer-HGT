@@ -10,6 +10,10 @@ local characterNameWindowId = 1003
 local playerStorageId = 3001
 local mainWindow = nil
 
+local name_blacklist = {
+    "gm", "god", "admin"
+}
+
 -- Show modal window on log in
 local login = CreatureEvent("accManagerLogin")
 login:type("login")
@@ -154,6 +158,18 @@ function createAccountAndPlayer(player, accountName, password, charName)
     -- Check alpha numeric
     if not isAlphaNum(charName) or containsNumber(charName) then
         showErrorWindow(player, "Character name must only contain letters!")
+        return
+    end
+
+    -- Blacklist words
+    local splitCharName = split(charName)
+    for _, word in pairs(splitCharName) do
+        for _, blacklistWord in pairs(name_blacklist) do
+            if word:lower() == blacklistWord:lower() then
+                showErrorWindow(player, "Character name contains an invalid word!")
+                return
+            end
+        end
     end
 
     -- Optimize with only selecting what we need?
