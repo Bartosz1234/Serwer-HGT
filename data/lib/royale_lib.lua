@@ -346,3 +346,7 @@ function sendBroadcastMessage(player, message)
     player:sendTextMessage(MESSAGE_LOOT, message)
     player:sendTextMessage(MESSAGE_STATUS_CONSOLE_ORANGE, message)
 end
+
+function trim(s)
+    return (s:gsub("^%s*(.-)%s*$", "%1"))
+ end

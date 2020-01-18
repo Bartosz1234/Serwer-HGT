@@ -132,7 +132,13 @@ function editAccountName.onTextEdit(player, item, text)
     elseif id == passwordWindowId then
         info[player:getGuid()].password = splitLine(text)[1]
     elseif id == characterNameWindowId then
-        info[player:getGuid()].charName = splitLine(text)[1]
+        local name = splitLine(text)[1]
+        local output = ""
+        for _, word in pairs(split(name)) do
+            output = output .. string.sub(word, 1, 1):upper() .. string.sub(word, 2):lower() .. " "
+        end
+        output = trim(output)
+        info[player:getGuid()].charName = output
     end
 
     showAccountModalWindow(player)
