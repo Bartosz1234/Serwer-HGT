@@ -1,12 +1,14 @@
+
 br_monster_table = {
     {46, 55, "Orc Berserker", 5, 5},
-    {46, 55, "Crypt Shambler", 2, 7},
+    {50, 65, "Crypt Shambler", 2, 7},
+    {55, 65, "Crypt Shambler", 2, 6}, -- Zerkers are gone so double down on crypt shamblers
     {65, 999, "Fire Elemental", 5, 7},
     {40, 55, "Dragon", 5, 13},
-    {55, 65, "Dragon Lord", 10, 13},
-    {65, 75, "Hydra", 20, 13},
-    {55, 60, "Giant Spider", 7, 13},
-    {75, 80, "Serpent Spawn", 25, 13},
+    {50, 70, "Giant Spider", 7, 13},
+    {55, 70, "Dragon Lord", 10, 13},
+    {70, 80, "Hydra", 20, 13},
+    {75, 80, "Serpent Spawn", 25, 30},
     {80, 90, "Behemoth", 35, 13},
     {90, 999, "Demon", 50, 13},
 }
