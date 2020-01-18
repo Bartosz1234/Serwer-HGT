@@ -1,27 +1,36 @@
 local imbuements = {
     [CONST_SLOT_HEAD] = {
-        nil,
+        {ITEM_ABILITY_HEALTHGAIN, "Health Regeneration", 50, true, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_MANAGAIN, "Mana Regeneration", 50, true, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_MAXHITPOINTS, "Max Health", 200, true, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_MAXMANAPOINTS, "Max Mana", 200, true, 10000}, -- Ability enum, name, value (additive), is%, cost
     },
     [CONST_SLOT_NECKLACE] = {
         nil,
     },
     [CONST_SLOT_BACKPACK] = {
-        nil,
+        {ITEM_ABILITY_INVISIBLE, "Invisibility", 1, false, 5000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_MANASHIELD, "Mana Shield", 1, false, 5000}, -- Ability enum, name, value (additive), is%, cost
     },
     [CONST_SLOT_ARMOR] = {
         {ITEM_ABILITY_ABSORBDEATH, "Death Protection", 10, true, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_MANASHIELD, "Mana Shield", 1, false, 5000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_ABSORBICE, "Ice Protection", 20, true, 5000}, -- Ability enum, name, value (additive), is%, cost
     },
     [CONST_SLOT_RIGHT] = {
-        nil,
+        {ITEM_ABILITY_ABSORBDEATH, "Death Protection", 10, true, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_ABSORBICE, "Ice Protection", 20, true, 5000}, -- Ability enum, name, value (additive), is%, cost
     },
     [CONST_SLOT_LEFT] = {
-        nil,
+        {ITEM_ABILITY_LIFELEECHAMOUNT, "Life Leech Amount", 20, true, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_MANALEECHAMOUNT, "Mana Leech Amount", 20, true, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_CRITICALHITCHANCE, "Critical Hit Chance", 20, true, 10000}, -- Ability enum, name, value (additive), is%, cost
     },
     [CONST_SLOT_LEGS] = {
-        {ITEM_ABILITY_SPEED, "Speed", 50, false, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_SPEED, "Speed", 100, false, 10000}, -- Ability enum, name, value (additive), is%, cost
     },
     [CONST_SLOT_FEET] = {
-        {ITEM_ABILITY_SPEED, "Speed", 50, false, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_SPEED, "Speed", 100, false, 10000}, -- Ability enum, name, value (additive), is%, cost
     },
     [CONST_SLOT_RING] = {
         nil,
@@ -100,7 +109,7 @@ function imbueModalWindowEvent.onModalWindow(player, modalWindowId, buttonId, ch
         local imbuement = imbuements[slot][choiceId]
         if imbuement ~= nil then
             if player:removeMoney(imbuement[5]) then
-                imbue_item(player, player:getSlotItem(slot), imbuement[1], imbuement[3], imbuement[4])
+                addImbuement(player, player:getSlotItem(slot), imbuement)
                 player:getPosition():sendMagicEffect(40)
             else
                 genericModalWindow(player, "Error", "You do not have enough money!")
@@ -110,6 +119,27 @@ function imbueModalWindowEvent.onModalWindow(player, modalWindowId, buttonId, ch
     return true
 end
 imbueModalWindowEvent:register()
+
+function addImbuement(player, item, imbuement)
+    imbue_item(player, item, imbuement[1], imbuement[3], imbuement[4])
+    if imbuement[1] == ITEM_ABILITY_HEALTHGAIN then
+        item:setAbility(ITEM_ABILITY_HEALTHTICKS, 1000)
+        item:setAbility(ITEM_ABILITY_REGENERATION, 1)
+    end
+    if imbuement[1] == ITEM_ABILITY_MANAGAIN then
+        item:setAbility(ITEM_ABILITY_MANATICKS, 1000)
+        item:setAbility(ITEM_ABILITY_REGENERATION, 1)
+    end
+    if imbuement[1] == ITEM_ABILITY_LIFELEECHAMOUNT then
+        item:setAbility(ITEM_ABILITY_LIFELEECHCHANCE, 100)
+    end
+    if imbuement[1] == ITEM_ABILITY_MANALEECHAMOUNT then
+        item:setAbility(ITEM_ABILITY_MANALEECHCHANCE, 100)
+    end
+    if imbuement[1] == ITEM_ABILITY_CRITICALHITCHANCE then
+        item:setAbility(ITEM_ABILITY_CRITICALHITAMOUNT, 50)
+    end
+end
 
 function genericModalWindow(player, title, message)
     player:registerEvent("genericModalWindow")
