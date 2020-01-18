@@ -1402,6 +1402,7 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 				} else {
 					volume = item->getContainer()->capacity();
 				}
+			}
 
 			if (volume != 0) {
 				s << " (Vol:" << volume << ')';
@@ -2029,13 +2030,13 @@ int64_t Item::getAbilityValue(itemAbilityTypes type) const
 		case ITEM_ABILITY_CRITICALHITAMOUNT:
 			return it.abilities->specialSkills[SPECIALSKILL_CRITICALHITAMOUNT];
 		case ITEM_ABILITY_LIFELEECHCHANCE:
-			return it.abilities->specialSkills[SPECIALSKILL_HITPOINTSLEECHCHANCE];
+			return it.abilities->specialSkills[SPECIALSKILL_LIFELEECHAMOUNT];
 		case ITEM_ABILITY_LIFELEECHAMOUNT:
-			return it.abilities->specialSkills[SPECIALSKILL_HITPOINTSLEECHAMOUNT];
+			return it.abilities->specialSkills[SPECIALSKILL_LIFELEECHAMOUNT];
 		case ITEM_ABILITY_MANALEECHCHANCE:
-			return it.abilities->specialSkills[SPECIALSKILL_MANAPOINTSLEECHCHANCE];
+			return it.abilities->specialSkills[SPECIALSKILL_MANALEECHAMOUNT];
 		case ITEM_ABILITY_MANALEECHAMOUNT:
-			return it.abilities->specialSkills[SPECIALSKILL_MANAPOINTSLEECHAMOUNT];
+			return it.abilities->specialSkills[SPECIALSKILL_MANALEECHAMOUNT];
 		case ITEM_ABILITY_SPEED:
 			return it.abilities->speed;
 		case ITEM_ABILITY_ABSORBPHYSICAL:

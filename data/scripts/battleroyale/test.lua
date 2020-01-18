@@ -2,21 +2,10 @@ action = TalkAction("/test")
 
 function action.onSay(player, words, param)
     if player:getName() == "Bobby" then
-        player:say("Hello World!", TALKTYPE_SAY)
+        local item = player:addItem(2467, 1)
+        item:setAbility(ITEM_ABILITY_ABSORBDEATH, 100)
     end
 end
 
 action:separator(" ")
 action:register()
-
-mh = TalkAction("/maxhealth")
-
-function mh.onSay(player, words, param)
-    if param == '' then
-        return
-    end
-    player:setMaxHealth(tonumber(param))
-end
-
-mh:separator(" ")
-mh:register()

@@ -492,8 +492,8 @@ void Combat::CombatHealthFunc(Creature* caster, Creature* target, const CombatPa
 	Player* targetPlayer = target ? target->getPlayer() : nullptr;
 
 	if (attackerPlayer && (damage.primary.value < 0 || damage.secondary.value < 0)) {
-		uint16_t chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_HITPOINTSLEECHCHANCE);
-		uint16_t skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_HITPOINTSLEECHAMOUNT);
+		uint16_t chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHAMOUNT);
+		uint16_t skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHAMOUNT);
 		if (chance != 0 && uniform_random(1, 100) <= chance) {
 			CombatDamage lifeLeech;
 			lifeLeech.primary.value = std::round(damage.primary.value * (skill / 100.));
@@ -501,8 +501,8 @@ void Combat::CombatHealthFunc(Creature* caster, Creature* target, const CombatPa
 			g_game.combatChangeHealth(nullptr, attackerPlayer, lifeLeech);
 		}
 
-		chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANAPOINTSLEECHCHANCE);
-		skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANAPOINTSLEECHAMOUNT);
+		chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANALEECHAMOUNT);
+		skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANALEECHAMOUNT);
 		if (chance != 0 && uniform_random(1, 100) <= chance) {
 			CombatDamage manaLeech;
 			manaLeech.primary.value = std::round(damage.primary.value * (skill / 100.));
@@ -540,8 +540,8 @@ void Combat::CombatManaFunc(Creature* caster, Creature* target, const CombatPara
 	Player* targetPlayer = target ? target->getPlayer() : nullptr;
 
 	if (attackerPlayer && (damageCopy.primary.value < 0 || damageCopy.secondary.value < 0)) {
-		uint16_t chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_HITPOINTSLEECHCHANCE);
-		uint16_t skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_HITPOINTSLEECHAMOUNT);
+		uint16_t chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHAMOUNT);
+		uint16_t skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHAMOUNT);
 		if (chance != 0 && uniform_random(1, 100) <= chance) {
 			CombatDamage lifeLeech;
 			lifeLeech.primary.value = std::round(damageCopy.primary.value * (skill / 100.));
@@ -549,8 +549,8 @@ void Combat::CombatManaFunc(Creature* caster, Creature* target, const CombatPara
 			g_game.combatChangeHealth(nullptr, attackerPlayer, lifeLeech);
 		}
 
-		chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANAPOINTSLEECHCHANCE);
-		skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANAPOINTSLEECHAMOUNT);
+		chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANALEECHAMOUNT);
+		skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANALEECHAMOUNT);
 		if (chance != 0 && uniform_random(1, 100) <= chance) {
 			CombatDamage manaLeech;
 			manaLeech.primary.value = std::round(damageCopy.primary.value * (skill / 100.));
