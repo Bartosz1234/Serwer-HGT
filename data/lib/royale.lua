@@ -54,7 +54,7 @@ function BRGame:create(gameId)
         monsters = {},
         chests = {},
         center = Position(1011, 1026, 7), -- Set in startGame()
-        radius = 300
+        radius = 250
     }
     setmetatable(instance, BRGame)
     table.insert(BRGames, gameId, instance)

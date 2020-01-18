@@ -492,7 +492,7 @@ void Combat::CombatHealthFunc(Creature* caster, Creature* target, const CombatPa
 	Player* targetPlayer = target ? target->getPlayer() : nullptr;
 
 	if (attackerPlayer && (damage.primary.value < 0 || damage.secondary.value < 0)) {
-		uint16_t chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHAMOUNT);
+		uint16_t chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHCHANCE);
 		uint16_t skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHAMOUNT);
 		if (chance != 0 && uniform_random(1, 100) <= chance) {
 			CombatDamage lifeLeech;
@@ -501,7 +501,7 @@ void Combat::CombatHealthFunc(Creature* caster, Creature* target, const CombatPa
 			g_game.combatChangeHealth(nullptr, attackerPlayer, lifeLeech);
 		}
 
-		chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANALEECHAMOUNT);
+		chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANALEECHCHANCE);
 		skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANALEECHAMOUNT);
 		if (chance != 0 && uniform_random(1, 100) <= chance) {
 			CombatDamage manaLeech;
@@ -540,7 +540,7 @@ void Combat::CombatManaFunc(Creature* caster, Creature* target, const CombatPara
 	Player* targetPlayer = target ? target->getPlayer() : nullptr;
 
 	if (attackerPlayer && (damageCopy.primary.value < 0 || damageCopy.secondary.value < 0)) {
-		uint16_t chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHAMOUNT);
+		uint16_t chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHCHANCE);
 		uint16_t skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHAMOUNT);
 		if (chance != 0 && uniform_random(1, 100) <= chance) {
 			CombatDamage lifeLeech;
@@ -549,7 +549,7 @@ void Combat::CombatManaFunc(Creature* caster, Creature* target, const CombatPara
 			g_game.combatChangeHealth(nullptr, attackerPlayer, lifeLeech);
 		}
 
-		chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANALEECHAMOUNT);
+		chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANALEECHCHANCE);
 		skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_MANALEECHAMOUNT);
 		if (chance != 0 && uniform_random(1, 100) <= chance) {
 			CombatDamage manaLeech;

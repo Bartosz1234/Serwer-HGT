@@ -2030,11 +2030,11 @@ int64_t Item::getAbilityValue(itemAbilityTypes type) const
 		case ITEM_ABILITY_CRITICALHITAMOUNT:
 			return it.abilities->specialSkills[SPECIALSKILL_CRITICALHITAMOUNT];
 		case ITEM_ABILITY_LIFELEECHCHANCE:
-			return it.abilities->specialSkills[SPECIALSKILL_LIFELEECHAMOUNT];
+			return it.abilities->specialSkills[SPECIALSKILL_LIFELEECHCHANCE];
 		case ITEM_ABILITY_LIFELEECHAMOUNT:
 			return it.abilities->specialSkills[SPECIALSKILL_LIFELEECHAMOUNT];
 		case ITEM_ABILITY_MANALEECHCHANCE:
-			return it.abilities->specialSkills[SPECIALSKILL_MANALEECHAMOUNT];
+			return it.abilities->specialSkills[SPECIALSKILL_MANALEECHCHANCE];
 		case ITEM_ABILITY_MANALEECHAMOUNT:
 			return it.abilities->specialSkills[SPECIALSKILL_MANALEECHAMOUNT];
 		case ITEM_ABILITY_SPEED:
