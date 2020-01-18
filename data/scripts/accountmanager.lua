@@ -88,9 +88,7 @@ function showAccountModalWindow(player)
 
     if playerInfo.accountName ~= "" and playerInfo.password ~= "" and playerInfo.charName ~= "" then
         mainWindow:addButton(102, "Create")
-        mainWindow:setDefaultEnterButton(102)
     end
-
 
     mainWindow:sendToPlayer(player)
     player:setStorageValue(playerStorageId, mainWindowId)
