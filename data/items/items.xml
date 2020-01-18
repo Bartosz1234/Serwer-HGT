@@ -18979,8 +18979,10 @@
 		<attribute key="description" value="You should bring them to Spectulus in Edron." />
 		<attribute key="weight" value="250" />
 	</item>
-	<item id="10614" article="a" name="rare crystal">
-		<attribute key="description" value="An extremely rare crystal you recovered from the Lost Mines." />
+	<item id="10614" article="an" name="imbuement crystal">
+		<attribute key="pickupable" value="0" />
+		<attribute key="moveable" value="0" />
+		<attribute key="description" value="You can use this to imbue your items with magical effects." />
 		<attribute key="weight" value="310" />
 	</item>
 	<item id="10615" article="a" name="carrying device">
