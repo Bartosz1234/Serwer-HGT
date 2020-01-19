@@ -498,6 +498,7 @@ void Combat::CombatHealthFunc(Creature* caster, Creature* target, const CombatPa
 			CombatDamage lifeLeech;
 			lifeLeech.primary.value = std::round(damage.primary.value * (skill / 100.));
 			lifeLeech.primary.value += std::round(damage.secondary.value * (skill / 100.));
+			lifeLeech.primary.value *= -1.0;
 			g_game.combatChangeHealth(nullptr, attackerPlayer, lifeLeech);
 		}
 
@@ -507,6 +508,7 @@ void Combat::CombatHealthFunc(Creature* caster, Creature* target, const CombatPa
 			CombatDamage manaLeech;
 			manaLeech.primary.value = std::round(damage.primary.value * (skill / 100.));
 			manaLeech.primary.value += std::round(damage.secondary.value * (skill / 100.));
+			manaLeech.primary.value *= -1.0;
 			g_game.combatChangeMana(nullptr, attackerPlayer, manaLeech);
 		}
 
@@ -546,6 +548,7 @@ void Combat::CombatManaFunc(Creature* caster, Creature* target, const CombatPara
 			CombatDamage lifeLeech;
 			lifeLeech.primary.value = std::round(damageCopy.primary.value * (skill / 100.));
 			lifeLeech.primary.value += std::round(damageCopy.secondary.value * (skill / 100.));
+			lifeLeech.primary.value *= -1.0;
 			g_game.combatChangeHealth(nullptr, attackerPlayer, lifeLeech);
 		}
 
@@ -555,6 +558,7 @@ void Combat::CombatManaFunc(Creature* caster, Creature* target, const CombatPara
 			CombatDamage manaLeech;
 			manaLeech.primary.value = std::round(damageCopy.primary.value * (skill / 100.));
 			manaLeech.primary.value += std::round(damageCopy.secondary.value * (skill / 100.));
+			manaLeech.primary.value *= -1.0;
 			g_game.combatChangeMana(nullptr, attackerPlayer, manaLeech);
 		}
 

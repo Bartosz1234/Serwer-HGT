@@ -128,7 +128,6 @@ function addImbuement(player, item, imbuement)
         amount = amount * 2
     end
 
-    imbue_item(player, item, imbuement[1], amount, true)
     if imbuement[1] == ITEM_ABILITY_HEALTHGAIN then
         item:setAbility(ITEM_ABILITY_HEALTHTICKS, 1000)
         item:setAbility(ITEM_ABILITY_REGENERATION, 1)
@@ -146,6 +145,8 @@ function addImbuement(player, item, imbuement)
     if imbuement[1] == ITEM_ABILITY_CRITICALHITCHANCE then
         item:setAbility(ITEM_ABILITY_CRITICALHITAMOUNT, 50)
     end
+
+    imbue_item(player, item, imbuement[1], amount, true)
 end
 
 function genericModalWindow(player, title, message)

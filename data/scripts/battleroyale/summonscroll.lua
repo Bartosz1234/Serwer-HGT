@@ -20,7 +20,6 @@ action:register()
 local scroll = Action()
 scroll:id(5952)
 
-
 function scroll.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 
 
