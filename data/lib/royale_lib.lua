@@ -1,16 +1,16 @@
 
 br_monster_table = {
-    {46, 55, "Orc Berserker", 5, 5},
-    {50, 65, "Crypt Shambler", 2, 7},
-    {55, 65, "Crypt Shambler", 2, 6}, -- Zerkers are gone so double down on crypt shamblers
+    {46, 55, "Orc Berserker", 4, 5},
+    {50, 65, "Crypt Shambler", 5, 7},
+    {55, 65, "Crypt Shambler", 5, 6},
     {65, 999, "Fire Elemental", 5, 7},
-    {40, 55, "Dragon", 5, 13},
-    {50, 70, "Giant Spider", 7, 13},
-    {55, 70, "Dragon Lord", 10, 13},
-    {70, 80, "Hydra", 20, 13},
-    {75, 80, "Serpent Spawn", 25, 30},
-    {80, 90, "Behemoth", 35, 13},
-    {90, 999, "Demon", 50, 13},
+    {40, 55, "Dragon", 6, 13},
+    {50, 70, "Giant Spider", 10, 13},
+    {55, 70, "Dragon Lord", 15, 20},
+    {70, 80, "Hydra", 25, 13},
+    {75, 80, "Serpent Spawn", 40, 30},
+    {80, 90, "Behemoth", 45, 13},
+    {90, 999, "Demon", 100, 13},
 }
 startPos = Position(940, 920, 1)
 endPos = Position(1065, 1073, 15)

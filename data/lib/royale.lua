@@ -383,7 +383,7 @@ end
 
 -- Actual API call for spawning a chest
 function BRGame:doSpawnChest(position)
-    addEvent(self.spawnChestEvent, math.random(60000, 120000), self, position)
+    addEvent(self.spawnChestEvent, math.random(120000, 180000), self, position)
 end
 
 function BRGame:spawnChest(position)
