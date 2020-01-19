@@ -7941,6 +7941,7 @@
 	<item id="4404" article="a" name="bamboo lamp" />
 	<item fromid="4405" toid="4421" name="rock soil" />
 	<item fromid="4456" toid="4467" name="rocks" />
+	<item fromid="24939" toid="24945" article="a" name="large strange rock" />
 	<item fromid="4468" toid="4513" article="a" name="mountain" />
 	<item fromid="4514" toid="4525" name="rock soil" />
 	<item fromid="4526" toid="4553" name="grass" />

@@ -69,7 +69,7 @@ end
 
 function imbueModalWindow(player, slot)
     local title = "Imbue Item"
-    local message = "Select an imbuement below:"
+    local message = "Purchase an imbuement below:"
     modal = ModalWindow(1004, title, message)
     local choices = 0
     playerCurrentlyImbueing[player:getName()] = slot
