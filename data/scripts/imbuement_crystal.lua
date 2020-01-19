@@ -121,7 +121,14 @@ end
 imbueModalWindowEvent:register()
 
 function addImbuement(player, item, imbuement)
-    imbue_item(player, item, imbuement[1], imbuement[3], imbuement[4])
+    local amount = imbuement[3]
+
+    -- To match the client side speed values
+    if imbuement[1] == ITEM_ABILITY_SPEED then
+        amount = amount * 2
+    end
+
+    imbue_item(player, item, imbuement[1], amount, true)
     if imbuement[1] == ITEM_ABILITY_HEALTHGAIN then
         item:setAbility(ITEM_ABILITY_HEALTHTICKS, 1000)
         item:setAbility(ITEM_ABILITY_REGENERATION, 1)
