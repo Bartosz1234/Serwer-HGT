@@ -15,16 +15,6 @@ function register_item(id)
     deEquipAbility:type("deequip")
     deEquipAbility:id(id)
     deEquipAbility:register()
-
-    local equipWeapon = Weapon(WEAPON_WAND)
-    equipWeapon:id(id)
-    equipWeapon:register()
-
-    local deEquipWeapon = Weapon(WEAPON_WAND)
-    deEquipWeapon:id(id)
-    deEquipWeapon:register()
-
-
 end
 
 function imbue_item(player, item, ability, value, additive)

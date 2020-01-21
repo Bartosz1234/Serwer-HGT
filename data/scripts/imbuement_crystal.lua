@@ -14,8 +14,8 @@ local imbuements = {
     },
     [CONST_SLOT_ARMOR] = {
         {ITEM_ABILITY_ABSORBDEATH, "Death Protection", 10, true, 10000}, -- Ability enum, name, value (additive), is%, cost
-        {ITEM_ABILITY_MANASHIELD, "Mana Shield", 1, false, 5000}, -- Ability enum, name, value (additive), is%, cost
         {ITEM_ABILITY_ABSORBICE, "Ice Protection", 20, true, 5000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_MANASHIELD, "Mana Shield", 1, false, 5000}, -- Ability enum, name, value (additive), is%, cost
     },
     [CONST_SLOT_RIGHT] = {
         {ITEM_ABILITY_ABSORBDEATH, "Death Protection", 10, true, 10000}, -- Ability enum, name, value (additive), is%, cost
