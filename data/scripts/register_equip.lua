@@ -1,10 +1,5 @@
 registered_ids = {}
 function register_item(id)
-    if registered_ids[id] then
-        return
-    end
-    registered_ids[id] = true
-
     -- Check to see if its registered somehow before attempting?--
     local equipAbility = MoveEvent("equipAbility")
     equipAbility:type("equip")
