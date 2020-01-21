@@ -1,4 +1,11 @@
+registered_ids = {}
 function register_item(id)
+    if registered_ids[id] then
+        return
+    end
+    registered_ids[id] = true
+
+    -- Check to see if its registered somehow before attempting?--
     local equipAbility = MoveEvent("equipAbility")
     equipAbility:type("equip")
     equipAbility:id(id)
@@ -8,6 +15,16 @@ function register_item(id)
     deEquipAbility:type("deequip")
     deEquipAbility:id(id)
     deEquipAbility:register()
+
+    local equipWeapon = Weapon(WEAPON_WAND)
+    equipWeapon:id(id)
+    equipWeapon:register()
+
+    local deEquipWeapon = Weapon(WEAPON_WAND)
+    deEquipWeapon:id(id)
+    deEquipWeapon:register()
+
+
 end
 
 function imbue_item(player, item, ability, value, additive)
@@ -25,7 +42,6 @@ function imbue_item(player, item, ability, value, additive)
         end
     end
 
-    register_item(item:getId())
     if additive then
         item:setAbility(ability, (item:getAbility(ability) or 0) + value)
     else
@@ -35,6 +51,7 @@ function imbue_item(player, item, ability, value, additive)
     if doEquipSlot ~= nil then
         item:moveTo(player)
     end
+    register_item(item:getId())
 end
 
 function remove_imbue(item, ability)

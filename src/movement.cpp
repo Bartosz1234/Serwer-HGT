@@ -301,7 +301,7 @@ void MoveEvents::addEvent(MoveEvent moveEvent, int32_t id, MoveListMap& map)
 				std::cout << "[Warning - MoveEvents::addEvent] Duplicate move event found: " << id << std::endl;
 			}
 		}
-		moveEventList.push_back(std::move(moveEvent));
+		//moveEventList.push_back(std::move(moveEvent));
 	}
 }
 

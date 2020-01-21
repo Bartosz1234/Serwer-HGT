@@ -491,6 +491,16 @@ void Combat::CombatHealthFunc(Creature* caster, Creature* target, const CombatPa
 	Player* attackerPlayer = caster ? caster->getPlayer() : nullptr;
 	Player* targetPlayer = target ? target->getPlayer() : nullptr;
 
+	if (attackerPlayer) {
+		std::cout << "Life leech amount skill: " << attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHAMOUNT) << "\n";
+		std::cout << "Mana leech amount skill: " << attackerPlayer->getSpecialSkill(SPECIALSKILL_MANALEECHAMOUNT) << "\n";
+		std::cout << "Critical hit chance skill: " << attackerPlayer->getSpecialSkill(SPECIALSKILL_CRITICALHITCHANCE) << "\n";
+		std::cout << "Critical hit amount skill: " << attackerPlayer->getSpecialSkill(SPECIALSKILL_CRITICALHITAMOUNT) << "\n";
+	}
+	else {
+		std::cout << "Attacker player is null!\n";
+	}
+
 	if (attackerPlayer && (damage.primary.value < 0 || damage.secondary.value < 0)) {
 		uint16_t chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHCHANCE);
 		uint16_t skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_LIFELEECHAMOUNT);
@@ -499,6 +509,7 @@ void Combat::CombatHealthFunc(Creature* caster, Creature* target, const CombatPa
 			lifeLeech.primary.value = std::round(damage.primary.value * (skill / 100.));
 			lifeLeech.primary.value += std::round(damage.secondary.value * (skill / 100.));
 			lifeLeech.primary.value *= -1.0;
+			std::cout << "Life leech amount2: " << lifeLeech.primary.value << "\n";
 			g_game.combatChangeHealth(nullptr, attackerPlayer, lifeLeech);
 		}
 
@@ -509,14 +520,17 @@ void Combat::CombatHealthFunc(Creature* caster, Creature* target, const CombatPa
 			manaLeech.primary.value = std::round(damage.primary.value * (skill / 100.));
 			manaLeech.primary.value += std::round(damage.secondary.value * (skill / 100.));
 			manaLeech.primary.value *= -1.0;
+			std::cout << "Mana leech amount2: " << manaLeech.primary.value << "\n";
 			g_game.combatChangeMana(nullptr, attackerPlayer, manaLeech);
 		}
 
 		chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_CRITICALHITCHANCE);
 		skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_CRITICALHITAMOUNT);
 		if (chance != 0 && uniform_random(1, 100) <= chance) {
+			std::cout << "Damage copy amount before2: " << damage.primary.value << "\n";
 			damage.primary.value += std::round(damage.primary.value * (skill / 100.));
 			damage.secondary.value += std::round(damage.secondary.value * (skill / 100.));
+			std::cout << "Damage copy amount after2: " << damage.primary.value << "\n";
 			g_game.addMagicEffect(target->getPosition(), CONST_ME_CRITICAL_DAMAGE);
 		}
 	}
@@ -549,6 +563,7 @@ void Combat::CombatManaFunc(Creature* caster, Creature* target, const CombatPara
 			lifeLeech.primary.value = std::round(damageCopy.primary.value * (skill / 100.));
 			lifeLeech.primary.value += std::round(damageCopy.secondary.value * (skill / 100.));
 			lifeLeech.primary.value *= -1.0;
+			std::cout << "Life leech amount1: " << lifeLeech.primary.value << "\n";
 			g_game.combatChangeHealth(nullptr, attackerPlayer, lifeLeech);
 		}
 
@@ -559,14 +574,17 @@ void Combat::CombatManaFunc(Creature* caster, Creature* target, const CombatPara
 			manaLeech.primary.value = std::round(damageCopy.primary.value * (skill / 100.));
 			manaLeech.primary.value += std::round(damageCopy.secondary.value * (skill / 100.));
 			manaLeech.primary.value *= -1.0;
+			std::cout << "Mana leech amount1: " << manaLeech.primary.value << "\n";
 			g_game.combatChangeMana(nullptr, attackerPlayer, manaLeech);
 		}
 
 		chance = attackerPlayer->getSpecialSkill(SPECIALSKILL_CRITICALHITCHANCE);
 		skill = attackerPlayer->getSpecialSkill(SPECIALSKILL_CRITICALHITAMOUNT);
 		if (chance != 0 && uniform_random(1, 100) <= chance) {
+			std::cout << "Damage copy amount before1: " << damageCopy.primary.value << "\n";
 			damageCopy.primary.value += std::round(damageCopy.primary.value * (skill / 100.));
 			damageCopy.secondary.value += std::round(damageCopy.secondary.value * (skill / 100.));
+			std::cout << "Damage copy amount after1: " << damageCopy.primary.value << "\n";
 			g_game.addMagicEffect(target->getPosition(), CONST_ME_CRITICAL_DAMAGE);
 		}
 	}

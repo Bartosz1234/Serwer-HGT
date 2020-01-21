@@ -1,9 +1,9 @@
 local imbuements = {
     [CONST_SLOT_HEAD] = {
-        {ITEM_ABILITY_HEALTHGAIN, "Health Regeneration", 50, true, 10000}, -- Ability enum, name, value (additive), is%, cost
-        {ITEM_ABILITY_MANAGAIN, "Mana Regeneration", 50, true, 10000}, -- Ability enum, name, value (additive), is%, cost
-        {ITEM_ABILITY_MAXHITPOINTS, "Max Health", 200, true, 10000}, -- Ability enum, name, value (additive), is%, cost
-        {ITEM_ABILITY_MAXMANAPOINTS, "Max Mana", 200, true, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_HEALTHGAIN, "Health Regeneration", 50, false, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_MANAGAIN, "Mana Regeneration", 50, false, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_MAXHITPOINTS, "Max Health", 200, false, 10000}, -- Ability enum, name, value (additive), is%, cost
+        {ITEM_ABILITY_MAXMANAPOINTS, "Max Mana", 200, false, 10000}, -- Ability enum, name, value (additive), is%, cost
     },
     [CONST_SLOT_NECKLACE] = {
         nil,
@@ -22,12 +22,11 @@ local imbuements = {
         {ITEM_ABILITY_ABSORBICE, "Ice Protection", 20, true, 5000}, -- Ability enum, name, value (additive), is%, cost
     },
     [CONST_SLOT_LEFT] = {
+    },
+    [CONST_SLOT_LEGS] = {
         {ITEM_ABILITY_LIFELEECHAMOUNT, "Life Leech Amount", 20, true, 10000}, -- Ability enum, name, value (additive), is%, cost
         {ITEM_ABILITY_MANALEECHAMOUNT, "Mana Leech Amount", 20, true, 10000}, -- Ability enum, name, value (additive), is%, cost
         {ITEM_ABILITY_CRITICALHITCHANCE, "Critical Hit Chance", 20, true, 10000}, -- Ability enum, name, value (additive), is%, cost
-    },
-    [CONST_SLOT_LEGS] = {
-        {ITEM_ABILITY_SPEED, "Speed", 100, false, 10000}, -- Ability enum, name, value (additive), is%, cost
     },
     [CONST_SLOT_FEET] = {
         {ITEM_ABILITY_SPEED, "Speed", 100, false, 10000}, -- Ability enum, name, value (additive), is%, cost
@@ -48,7 +47,11 @@ crystal:id(10614)
 function crystal.onUse(player, item, fromPosition, target, toPosition, isHotkey)
     local equipped, slot = isEquipped(player, target)
     if equipped then
-        imbueModalWindow(player, slot)
+        if slot == CONST_SLOT_LEFT then
+            genericModalWindow(player, "Error", "You cannot imbue weapons.")
+        else
+            imbueModalWindow(player, slot)
+        end
     else
         genericModalWindow(player, "Error", "You must imbue an equipped item!")
     end
@@ -58,7 +61,7 @@ crystal:register()
 function isEquipped(player, item)
     for i = CONST_SLOT_HEAD, CONST_SLOT_AMMO do
         local equip = player:getSlotItem(i)
-        if equip ~= nil then
+        if equip ~= nil and item ~= nil then
             if equip:getUniqueId() == item:getUniqueId() then
                 return true, i
             end
@@ -133,7 +136,7 @@ function addImbuement(player, item, imbuement)
         item:setAbility(ITEM_ABILITY_REGENERATION, 1)
     end
     if imbuement[1] == ITEM_ABILITY_MANAGAIN then
-        item:setAbility(ITEM_ABILITY_MANATICKS, 1000)
+        item:setAbility(ITEM_ABILITY_MANATICKS, 2000)
         item:setAbility(ITEM_ABILITY_REGENERATION, 1)
     end
     if imbuement[1] == ITEM_ABILITY_LIFELEECHAMOUNT then
