@@ -1,6 +1,6 @@
 addexp = TalkAction("/addexp")
 function addexp.onSay(player, words, param)
-    if player:getName() == "Bobby" then
+    if player:getGroup():getAccess() then
         local params = split(param)
         local expPlayer = Player(params[1])
         local expAmount = tonumber(params[2])
@@ -12,7 +12,7 @@ addexp:register()
 
 removeexp = TalkAction("/removeexp")
 function removeexp.onSay(player, words, param)
-    if player:getName() == "Bobby" then
+    if player:getGroup():getAccess() then
         local params = split(param)
         local expPlayer = Player(params[1])
         local expAmount = tonumber(params[2])
@@ -24,7 +24,7 @@ removeexp:register()
 
 setexp = TalkAction("/setexp")
 function setexp.onSay(player, words, param)
-    if player:getName() == "Bobby" then
+    if player:getGroup():getAccess() then
         local params = split(param)
         local expPlayer = Player(params[1])
         local expAmount = tonumber(params[2])

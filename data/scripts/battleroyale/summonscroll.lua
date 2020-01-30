@@ -2,7 +2,7 @@ action = TalkAction("/scroll")
 HASTE_STORAGE = 3000
 
 function action.onSay(player, words, param)
-    if player:getName() ~= 'Bobby' and player:getName() ~= 'Greg' then
+    if not player:getGroup():getAccess() then
         return
     end
     if param == '' then

@@ -1,7 +1,7 @@
 action = TalkAction("/stopbr")
 
 function action.onSay(player, words, param)
-    if player:getName() ~= "Bobby" and player:getName() ~= "Mark" then
+    if not getGroup():getAccess() then
         return
     end
     

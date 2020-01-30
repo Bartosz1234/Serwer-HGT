@@ -11,7 +11,7 @@ spawnpoints = {
 
 action = TalkAction("/startbr")
 function action.onSay(player, words, param)
-    if player:getName() ~= "Bobby" and player:getName() ~= "Mark" then
+    if not player:getGroup():getAccess() then
         return
     end
     

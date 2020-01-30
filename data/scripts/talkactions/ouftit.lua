@@ -1,7 +1,7 @@
 
 action = TalkAction("/outfit")
 function action.onSay(player, words, param)
-    if player:getName() ~= "Bobby" and player:getName() ~= "Mark" and not player:getGroup():getAccess() then
+    if not player:getGroup():getAccess() then
         return
     end
 

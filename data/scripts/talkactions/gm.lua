@@ -1,7 +1,7 @@
 talk = TalkAction("/gm")
 
 function talk.onSay(player, words, param)
-    if player:getName() == "Bobby" or player:getName() == "Mark" then
+    if player:getGroup():getAccess() then
         local params = split(param)
         local getPlayer = Player(params[1])
         if params[2] == "on" then

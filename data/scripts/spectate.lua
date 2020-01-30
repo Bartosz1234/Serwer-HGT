@@ -12,7 +12,7 @@ local conditions = {
 
 local action = TalkAction("/spec")
 function action.onSay(player, words, param)
-    if player:getName() ~= "Bobby" then
+    if not getGroup():getAccess() then
         return
     end
     

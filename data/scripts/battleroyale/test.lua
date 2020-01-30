@@ -1,7 +1,7 @@
 action = TalkAction("/test")
 
 function action.onSay(player, words, param)
-    if player:getName() == "Bobby" then
+    if player:getGroup():getAccess() then
         --local item = player:getSlotItem(CONST_SLOT_ARMOR)
         local item = player:addItem(2183, 1)
         imbue_item(player, item, ITEM_ABILITY_CRITICALHITCHANCE, 100, true)

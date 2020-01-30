@@ -100,7 +100,7 @@ chest:register()
 local debugChat = TalkAction("/lootchest")
 
 function debugChat.onSay(player, words, param)
-    if player:getName() ~= "Bobby" then
+    if not player:getGroup():getAccess() then
         return
     end
     

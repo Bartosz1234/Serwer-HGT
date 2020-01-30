@@ -1,7 +1,7 @@
 
 action = TalkAction("/addoutfit")
 function action.onSay(player, words, param)
-    if player:getName() ~= "Bobby" and not player:getGroup():getAccess() then
+    if not player:getGroup():getAccess() then
         return
     end
 
