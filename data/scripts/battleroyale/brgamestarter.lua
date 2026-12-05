@@ -3,15 +3,28 @@ starter:interval(1000)
 local timer_running = false
 br_game_entrance_storage = 3003
 
+-- Settings
+BR_MIN_PLAYERS = 2      -- a round needs at least this many queued players (a solo round can never be won)
+BR_COUNTDOWN_SECONDS = 20
+
+function countQueuedPlayers()
+    local playCount = 0
+    for _, player in pairs(Game.getPlayers()) do
+        if player:getStorageValue(br_game_entrance_storage) == 1 and not player:getGroup():getAccess() and player:getName() ~= "Account Manager" then
+            playCount = playCount + 1
+        end
+    end
+    return playCount
+end
+
 function starter.onThink(interval)
-    local gameRunning = false
     -- For now we just check the first game
     if BRGames[1] ~= nil then
         return true
     end
 
-    if #Game.getPlayers() > 0 and not timer_running then
-        addEvent(startGameTimer, 1000, 20)
+    if not timer_running and countQueuedPlayers() >= BR_MIN_PLAYERS then
+        addEvent(startGameTimer, 1000, BR_COUNTDOWN_SECONDS)
         timer_running = true
     end
     return true
@@ -19,14 +32,7 @@ end
 
 local textPos = Position(1090, 1088, 7)
 function startGameTimer(seconds)
-    local playCount = 0
-    for _, player in pairs(Game.getPlayers()) do
-        if player:getStorageValue(br_game_entrance_storage) == 1 and not player:getGroup():getAccess() and player:getName() ~= "Account Manager" then
-            playCount = playCount + 1
-        end
-    end
-
-    if playCount == 0 then
+    if countQueuedPlayers() < BR_MIN_PLAYERS then
         timer_running = false
         sendText("Not enough players to start the game!", textPos)
         return

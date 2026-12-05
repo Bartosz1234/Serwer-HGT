@@ -12,8 +12,8 @@ local conditions = {
 
 local action = TalkAction("/spec")
 function action.onSay(player, words, param)
-    if not getGroup():getAccess() then
-        return
+    if not player:getGroup():getAccess() then
+        return true
     end
     
     if Player(param) ~= nil then

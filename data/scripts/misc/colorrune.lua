@@ -2,6 +2,10 @@ action = TalkAction("/colorrune")
 local uid = 0;
 
 function action.onSay(player, words, param)
+    if not player:getGroup():getAccess() then
+        return true
+    end
+
     local item = player:addItem(2746, 1)
     item:setAttribute(ITEM_ATTRIBUTE_NAME, "Colorful Rose")
     uid = item:getUniqueId()

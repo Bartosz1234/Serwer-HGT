@@ -277,6 +277,7 @@ CREATE TABLE IF NOT EXISTS `player_depotitems` (
   `itemtype` smallint(6) NOT NULL,
   `count` smallint(5) NOT NULL DEFAULT '0',
   `attributes` blob NOT NULL,
+  `abilities` blob DEFAULT NULL,
   UNIQUE KEY `player_id_2` (`player_id`, `sid`),
   FOREIGN KEY (`player_id`) REFERENCES `players`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8;
@@ -288,6 +289,7 @@ CREATE TABLE IF NOT EXISTS `player_inboxitems` (
   `itemtype` smallint(6) NOT NULL,
   `count` smallint(5) NOT NULL DEFAULT '0',
   `attributes` blob NOT NULL,
+  `abilities` blob DEFAULT NULL,
   UNIQUE KEY `player_id_2` (`player_id`, `sid`),
   FOREIGN KEY (`player_id`) REFERENCES `players`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8;
@@ -299,6 +301,7 @@ CREATE TABLE IF NOT EXISTS `player_items` (
   `itemtype` smallint(6) NOT NULL DEFAULT '0',
   `count` smallint(5) NOT NULL DEFAULT '0',
   `attributes` blob NOT NULL,
+  `abilities` blob DEFAULT NULL,
   FOREIGN KEY (`player_id`) REFERENCES `players`(`id`) ON DELETE CASCADE,
   KEY `sid` (`sid`)
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8;
@@ -325,7 +328,8 @@ CREATE TABLE IF NOT EXISTS `server_config` (
 
 CREATE TABLE IF NOT EXISTS `tile_store` (
   `house_id` int(11) NOT NULL,
-  `data` longblob NOT NULL,
+  `data` longblob DEFAULT NULL,
+  `abilities` longblob DEFAULT NULL,
   FOREIGN KEY (`house_id`) REFERENCES `houses` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8;
 
@@ -340,6 +344,12 @@ CREATE TABLE IF NOT EXISTS `towns` (
 ) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8;
 
 INSERT INTO `server_config` (`config`, `value`) VALUES ('db_version', '24'), ('motd_hash', ''), ('motd_num', '0'), ('players_record', '0');
+
+-- Tibia Royale: shared "Account Manager" login used to create new accounts in-game.
+-- Client login: account 1, password tibia
+INSERT INTO `accounts` (`id`, `name`, `password`, `type`, `premdays`) VALUES (1, '1', SHA1('tibia'), 1, 0);
+INSERT INTO `players` (`id`, `name`, `group_id`, `account_id`, `level`, `vocation`, `town_id`, `conditions`, `sex`, `looktype`)
+VALUES (1, 'Account Manager', 1, 1, 1, 0, 1, '', 1, 128);
 
 DROP TRIGGER IF EXISTS `ondelete_players`;
 DROP TRIGGER IF EXISTS `oncreate_guilds`;

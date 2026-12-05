@@ -127,12 +127,14 @@ function editAccountName.onTextEdit(player, item, text)
     player:unregisterEvent("EditText")
     local id = player:getStorageValue(playerStorageId)
 
+    local firstLine = trim(splitLine(text or "")[1] or "")
+
     if id == accountNameWindowId then
-        info[player:getGuid()].accountName = splitLine(text)[1]
+        info[player:getGuid()].accountName = firstLine
     elseif id == passwordWindowId then
-        info[player:getGuid()].password = splitLine(text)[1]
+        info[player:getGuid()].password = firstLine
     elseif id == characterNameWindowId then
-        local name = splitLine(text)[1]
+        local name = firstLine
         local output = ""
         for _, word in pairs(split(name)) do
             output = output .. string.sub(word, 1, 1):upper() .. string.sub(word, 2):lower() .. " "
@@ -159,6 +161,22 @@ move:aid(3000)
 move:register()
 
 function createAccountAndPlayer(player, accountName, password, charName)
+    -- Account name and password: letters and digits only (also keeps them safe inside SQL)
+    if not accountName:match("^%w+$") or #accountName > 32 then
+        showErrorWindow(player, "Account name must only contain letters and numbers!")
+        return
+    end
+
+    if not password:match("^%w+$") or #password > 32 then
+        showErrorWindow(player, "Password must only contain letters and numbers!")
+        return
+    end
+
+    if #charName < 3 or #charName > 25 then
+        showErrorWindow(player, "Character name must be 3 to 25 letters long!")
+        return
+    end
+
     -- Check alpha numeric
     if not isAlphaNum(charName) or containsNumber(charName) then
         showErrorWindow(player, "Character name must only contain letters!")
@@ -221,10 +239,22 @@ function createAccountAndPlayer(player, accountName, password, charName)
 
     if not isUniqueCharName then
         showErrorWindow(player, "Character name already exists!")
+        return
     end
 
-    db.query("INSERT INTO `accounts` (`id`, `name`, `password`, `secret`, `type`, `premdays`, `lastday`, `email`, `creation`) VALUES ('" .. (maxAccountId + 1) .. "', '" .. accountName .. "', SHA1('" .. password .. "'), NULL, '1', '999', '0', '', '0');")
-    db.query("INSERT INTO `players` (`id`, `name`, `group_id`, `account_id`, `level`, `vocation`, `health`, `healthmax`, `experience`, `lookbody`, `lookfeet`, `lookhead`, `looklegs`, `looktype`, `lookaddons`, `maglevel`, `mana`, `manamax`, `manaspent`, `soul`, `town_id`, `posx`, `posy`, `posz`, `conditions`, `cap`, `sex`, `lastlogin`, `lastip`, `save`, `skull`, `skulltime`, `lastlogout`, `blessings`, `onlinetime`, `deletion`, `balance`, `offlinetraining_time`, `offlinetraining_skill`, `stamina`, `skill_fist`, `skill_fist_tries`, `skill_club`, `skill_club_tries`, `skill_sword`, `skill_sword_tries`, `skill_axe`, `skill_axe_tries`, `skill_dist`, `skill_dist_tries`, `skill_shielding`, `skill_shielding_tries`, `skill_fishing`, `skill_fishing_tries`) VALUES ('" .. (maxPlayerId + 1) .. "', '" .. charName .. "', '1', '" .. (maxAccountId + 1) .. "', '1', '6', '150', '150', '0', '0', '0', '0', '0', '136', '0', '0', '0', '0', '0', '0', '1', '0', '0', '0', 0x0, '40000', '1', '0', '0', '1', '0', '0', '0', '0', '0', '0', '0', '43200', '-1', '2520', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0');")
+    if accountsId then
+        result.free(accountsId)
+    end
+    if playersId then
+        result.free(playersId)
+    end
+
+    local safeAccountName = db.escapeString(accountName)
+    local safePassword = db.escapeString(password)
+    local safeCharName = db.escapeString(charName)
+
+    db.query("INSERT INTO `accounts` (`id`, `name`, `password`, `secret`, `type`, `premdays`, `lastday`, `email`, `creation`) VALUES ('" .. (maxAccountId + 1) .. "', " .. safeAccountName .. ", SHA1(" .. safePassword .. "), NULL, '1', '999', '0', '', '0');")
+    db.query("INSERT INTO `players` (`id`, `name`, `group_id`, `account_id`, `level`, `vocation`, `health`, `healthmax`, `experience`, `lookbody`, `lookfeet`, `lookhead`, `looklegs`, `looktype`, `lookaddons`, `maglevel`, `mana`, `manamax`, `manaspent`, `soul`, `town_id`, `posx`, `posy`, `posz`, `conditions`, `cap`, `sex`, `lastlogin`, `lastip`, `save`, `skull`, `skulltime`, `lastlogout`, `blessings`, `onlinetime`, `deletion`, `balance`, `offlinetraining_time`, `offlinetraining_skill`, `stamina`, `skill_fist`, `skill_fist_tries`, `skill_club`, `skill_club_tries`, `skill_sword`, `skill_sword_tries`, `skill_axe`, `skill_axe_tries`, `skill_dist`, `skill_dist_tries`, `skill_shielding`, `skill_shielding_tries`, `skill_fishing`, `skill_fishing_tries`) VALUES ('" .. (maxPlayerId + 1) .. "', " .. safeCharName .. ", '1', '" .. (maxAccountId + 1) .. "', '1', '6', '150', '150', '0', '0', '0', '0', '0', '128', '0', '0', '0', '0', '0', '0', '1', '0', '0', '0', 0x0, '40000', '1', '0', '0', '1', '0', '0', '0', '0', '0', '0', '0', '43200', '-1', '2520', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0', '10', '0');")
     
     showCompleteWindow(player)
     print("Created account with id " .. (maxAccountId + 1) .. " with player name " .. charName .. "!")
