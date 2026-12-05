@@ -1367,8 +1367,8 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 				if (attack != 0) {
 					begin = false;
 					s << " (Atk:" << attack;
-					int64_t elementType = item ? item->getAbilityValue(ITEM_ABILITY_ELEMENTTYPE) : it.abilities->elementType;
-					int64_t elementDamage = item ? item->getAbilityValue(ITEM_ABILITY_ELEMENTDAMAGE) : it.abilities->elementDamage;
+					int64_t elementType = item ? item->getAbilityValue(ITEM_ABILITY_ELEMENTTYPE) : (it.abilities ? it.abilities->elementType : COMBAT_NONE);
+					int64_t elementDamage = item ? item->getAbilityValue(ITEM_ABILITY_ELEMENTDAMAGE) : (it.abilities ? it.abilities->elementDamage : 0);
 					if (elementType != COMBAT_NONE && elementDamage != 0) {
 						s << " physical + " << elementDamage << ' ' << getCombatName(static_cast<CombatType_t>(elementType));
 					}
@@ -1475,7 +1475,8 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 			int16_t show = item ? item->getAbilityValue(ITEM_ABILITY_ABSORBPHYSICAL) : (it.abilities ? it.abilities->absorbPercent[0] : 0);
 			if (show != 0) {
 				for (size_t i = 1; i < COMBAT_COUNT; ++i) {
-					if (item && item->getAbilityValue(combatToAbsorb(indexToCombatType(i))) != show || it.abilities && it.abilities->absorbPercent[indexToCombatType(i)] != show) {
+					const int64_t value = item ? item->getAbilityValue(combatToAbsorb(indexToCombatType(i))) : (it.abilities ? it.abilities->absorbPercent[i] : 0);
+					if (value != show) {
 						show = 0;
 						break;
 					}
@@ -1522,7 +1523,8 @@ std::string Item::getDescription(const ItemType& it, int32_t lookDistance,
 			show = item ? item->getAbilityValue(ITEM_ABILITY_FIELDABSORBPHYSICAL) : (it.abilities ? it.abilities->fieldAbsorbPercent[0] : 0);
 			if (show != 0) {
 				for (size_t i = 0; i < COMBAT_COUNT; ++i) {
-					if (item && item->getAbilityValue(combatToFieldAbsorb(indexToCombatType(i))) != show || it.abilities && it.abilities->fieldAbsorbPercent[indexToCombatType(i)] != show) {
+					const int64_t value = item ? item->getAbilityValue(combatToFieldAbsorb(indexToCombatType(i))) : (it.abilities ? it.abilities->fieldAbsorbPercent[i] : 0);
+					if (value != show) {
 						show = 0;
 						break;
 					}
@@ -1997,6 +1999,8 @@ int64_t Item::getAbilityValue(itemAbilityTypes type) const
 			return it.abilities->healthTicks;
 		case ITEM_ABILITY_MANAGAIN:
 			return it.abilities->manaGain;
+		case ITEM_ABILITY_MANATICKS:
+			return it.abilities->manaTicks;
 		case ITEM_ABILITY_CONDITIONSUPPRESSIONS:
 			return it.abilities->conditionSuppressions;
 		case ITEM_ABILITY_MAXHITPOINTS:
@@ -2040,37 +2044,37 @@ int64_t Item::getAbilityValue(itemAbilityTypes type) const
 		case ITEM_ABILITY_SPEED:
 			return it.abilities->speed;
 		case ITEM_ABILITY_ABSORBPHYSICAL:
-			return it.abilities->absorbPercent[0];
+			return it.abilities->absorbPercent[combatTypeToIndex(COMBAT_PHYSICALDAMAGE)];
 		case ITEM_ABILITY_ABSORBENERGY:
-			return it.abilities->absorbPercent[1];
+			return it.abilities->absorbPercent[combatTypeToIndex(COMBAT_ENERGYDAMAGE)];
 		case ITEM_ABILITY_ABSORBEARTH:
-			return it.abilities->absorbPercent[2];
+			return it.abilities->absorbPercent[combatTypeToIndex(COMBAT_EARTHDAMAGE)];
 		case ITEM_ABILITY_ABSORBFIRE:
-			return it.abilities->absorbPercent[3];
+			return it.abilities->absorbPercent[combatTypeToIndex(COMBAT_FIREDAMAGE)];
 		case ITEM_ABILITY_ABSORBWATER:
-			return it.abilities->absorbPercent[4];
+			return it.abilities->absorbPercent[combatTypeToIndex(COMBAT_DROWNDAMAGE)];
 		case ITEM_ABILITY_ABSORBICE:
-			return it.abilities->absorbPercent[5];
+			return it.abilities->absorbPercent[combatTypeToIndex(COMBAT_ICEDAMAGE)];
 		case ITEM_ABILITY_ABSORBHOLY:
-			return it.abilities->absorbPercent[6];
+			return it.abilities->absorbPercent[combatTypeToIndex(COMBAT_HOLYDAMAGE)];
 		case ITEM_ABILITY_ABSORBDEATH:
-			return it.abilities->absorbPercent[7];
+			return it.abilities->absorbPercent[combatTypeToIndex(COMBAT_DEATHDAMAGE)];
 		case ITEM_ABILITY_FIELDABSORBPHYSICAL:
-			return it.abilities->fieldAbsorbPercent[0];
+			return it.abilities->fieldAbsorbPercent[combatTypeToIndex(COMBAT_PHYSICALDAMAGE)];
 		case ITEM_ABILITY_FIELDABSORBENERGY:
-			return it.abilities->fieldAbsorbPercent[1];
+			return it.abilities->fieldAbsorbPercent[combatTypeToIndex(COMBAT_ENERGYDAMAGE)];
 		case ITEM_ABILITY_FIELDABSORBEARTH:
-			return it.abilities->fieldAbsorbPercent[2];
+			return it.abilities->fieldAbsorbPercent[combatTypeToIndex(COMBAT_EARTHDAMAGE)];
 		case ITEM_ABILITY_FIELDABSORBFIRE:
-			return it.abilities->fieldAbsorbPercent[3];
+			return it.abilities->fieldAbsorbPercent[combatTypeToIndex(COMBAT_FIREDAMAGE)];
 		case ITEM_ABILITY_FIELDABSORBWATER:
-			return it.abilities->fieldAbsorbPercent[4];
+			return it.abilities->fieldAbsorbPercent[combatTypeToIndex(COMBAT_DROWNDAMAGE)];
 		case ITEM_ABILITY_FIELDABSORBICE:
-			return it.abilities->fieldAbsorbPercent[5];
+			return it.abilities->fieldAbsorbPercent[combatTypeToIndex(COMBAT_ICEDAMAGE)];
 		case ITEM_ABILITY_FIELDABSORBHOLY:
-			return it.abilities->fieldAbsorbPercent[6];
+			return it.abilities->fieldAbsorbPercent[combatTypeToIndex(COMBAT_HOLYDAMAGE)];
 		case ITEM_ABILITY_FIELDABSORBDEATH:
-			return it.abilities->fieldAbsorbPercent[7];
+			return it.abilities->fieldAbsorbPercent[combatTypeToIndex(COMBAT_DEATHDAMAGE)];
 		case ITEM_ABILITY_ELEMENTTYPE:
 			return it.abilities->elementType;
 		case ITEM_ABILITY_ELEMENTDAMAGE:

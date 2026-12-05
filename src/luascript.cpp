@@ -6517,6 +6517,7 @@ int LuaScriptInterface::luaItemRemoveAbility(lua_State* L)
 	Item* item = getUserdata<Item>(L, 1);
 	if (!item) {
 		lua_pushnil(L);
+		return 1;
 	}
 	itemAbilityTypes type = getNumber<itemAbilityTypes>(L, 2);
 	if (type != ITEM_ABILITY_NONE) {
